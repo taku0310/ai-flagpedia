@@ -101,8 +101,8 @@ test('正しいファイルは問題なし', () => { /* fixtures/dk.md と fixtu
 - Produces: `withBase(path: string): string` — `import.meta.env.BASE_URL` と `path` をつなぎ、スラッシュが重ならない
 - Produces: URL `/ai-flagpedia/`、`/ai-flagpedia/<continent>/`、`/ai-flagpedia/countries/<code 小文字>/`
 
-- [ ] **Step 1:** `tests/build/` は実データ（`dist/`）だけで検査する。テスト用の架空の国は置かない。Task 5 の前は国が0件なので、国ページの検査は国が0件ならスキップする。
-- [ ] **Step 2: 失敗するテストを書く**（`tests/build/pages.test.ts`、`dist/` を読む）
+- [x] **Step 1:** `tests/build/` は実データ（`dist/`）だけで検査する。テスト用の架空の国は置かない。Task 5 の前は国が0件なので、国ページの検査は国が0件ならスキップする。
+- [x] **Step 2: 失敗するテストを書く**（`tests/build/pages.test.ts`、`dist/` を読む）
 
 ```ts
 test('トップに6大陸すべてへのリンクがある', ...);           // dist/index.html に /ai-flagpedia/<id>/ が6つ
@@ -112,10 +112,10 @@ test('国ページに3つの見出しと出典がある', ...);             // �
 test('大陸ページの国が五十音順', ...);                       // Intl.Collator('ja') で並べた順と一致。国が0件ならスキップ
 ```
 
-- [ ] **Step 3:** Run: `npm run build && npm run test:build`。Expected: FAIL。
-- [ ] **Step 4:** 画面を実装する。設計書の「画面」の図どおり。大陸ページは国旗のサムネイルと国名のタイル、国ページは大きな国旗・国名・採用年・本文・出典・「← <大陸名>に戻る」。スマートフォン幅（375px）で横にはみ出さない。
-- [ ] **Step 5:** Run: `python3 scripts/check.py`。Expected: 終了コード 0。
-- [ ] **Step 6:** コミットする。
+- [x] **Step 3:** Run: `npm run build && npm run test:build`。Expected: FAIL。
+- [x] **Step 4:** 画面を実装する。設計書の「画面」の図どおり。大陸ページは国旗のサムネイルと国名のタイル、国ページは大きな国旗・国名・採用年・本文・出典・「← <大陸名>に戻る」。スマートフォン幅（375px）で横にはみ出さない。
+- [x] **Step 5:** Run: `python3 scripts/check.py`。Expected: 終了コード 0。
+- [x] **Step 6:** コミットする。
 
 ### Task 4: 公開とブランチ保護
 
