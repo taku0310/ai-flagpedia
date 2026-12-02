@@ -35,17 +35,22 @@
 
 ## プロジェクト概要
 
-（何を作るか、誰のためか）
+大陸ごとに国旗を見て回り、国旗が作られた経緯、デザインの意味、政治・歴史の背景を読んで学ぶ Web アプリ。使うのは自分1人で、自分が学ぶため。設計書は `docs/superpowers/specs/2026-11-30-flagpedia-design.md`。
 
 ## 言語・ビルド・テスト
 
-- 言語 / フレームワーク:
-- ビルド:
-- テスト:
-- lint:
+- 言語 / フレームワーク: TypeScript、Astro 7（静的サイト）。Node.js 26（`.nvmrc`）
+- ビルド: `npm run build`（`dist/` に出力。GitHub Pages の `base` は `/ai-flagpedia`）
+- テスト: `npm test`（単体・データの検査、Vitest）、`npm run test:build`（ビルド後のページの検査）
+- lint: `npm run lint`（ESLint）、`npm run check`（`astro check`）
 
 （ここに書いたコマンドは `scripts/check.py` の `QUICK` / `FULL` にも登録する）
 
 ## 固有の制約
 
--
+- 文章はすべて日本語
+- 国ごとの Markdown（`src/content/countries/<code>.md`）は、frontmatter の `name` `code` `continent` `adopted` `flag` `sources`（1件以上）と、本文の見出し `## 経緯` `## デザインの意味` `## 政治・歴史の背景` を必須とする
+- 本文は出典を読んだうえで自分の言葉で書く。出典の文章を書き写したり、ほぼ翻訳のような要約にしたりしない。出典は実際に開いたページだけにする
+- 本文の正しさは、下書きとは別の AI が出典と照合して確かめる。食い違いが出た国だけユーザーが判断する
+- 国旗の画像は Wikimedia Commons から取り込み、ダウンロードの前にユーザーの許可を取る。取得元は `public/flags/SOURCES.md` に書く
+- リンクと画像のパスは必ず `base`（`/ai-flagpedia`）を通す

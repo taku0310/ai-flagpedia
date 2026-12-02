@@ -1,37 +1,41 @@
-# ai-team
+# ai-flagpedia
 
-個人開発用のベースリポジトリ。新しいプロジェクト（Web アプリ、iPhone アプリ、ソフト PLC など）を始めるときに、このリポジトリを複製して使う。言語やビルド系には依存せず、Claude Code との開発の進め方と、それを守る仕組みだけが入っている。
+大陸ごとに国旗を見て回り、その国旗が作られた経緯、色や形の意味、裏にある政治や歴史の背景を読んで学ぶための Web アプリ。自分が学ぶために作っている。
 
-## 中身
+- 公開先: https://taku0310.github.io/ai-flagpedia/
+- 設計書: `docs/superpowers/specs/2026-11-30-flagpedia-design.md`
+- 今は第1段階（北欧5か国）。計画: `docs/superpowers/plans/2026-12-02-flagpedia-phase1.md`
+
+## 開く・動かす
+
+Node.js 26（`.nvmrc`）が必要。
+
+```bash
+npm ci
+```
+
+```bash
+npm run dev
+```
+
+ブラウザで http://localhost:4321/ai-flagpedia/ を開く。
+
+## 国を足す
+
+`src/content/countries/<ISO 3166-1 alpha-2 の小文字>.md` を1つ作り、国旗の SVG を `public/flags/<同じ code>.svg` に置いて、取得元を `public/flags/SOURCES.md` に書く。frontmatter の `name` `code` `continent` `adopted` `flag` `sources` と、本文の見出し `## 経緯` `## デザインの意味` `## 政治・歴史の背景` はすべて必須で、欠けると `npm test` が落ちる。本文は出典を読んで自分の言葉で書き、出典の文章を書き写さない。
+
+## 開発の仕組み
+
+このリポジトリは個人開発ベース（taku0310/ai-team）から複製した。Superpowers、文書レビュー基盤（`/run-cycle` など）、hook、CI はベースのものをそのまま使う。
 
 | もの | 場所 | 役割 |
 |---|---|---|
 | Superpowers | `.claude/settings.json`（`enabledPlugins`） | 普段の開発の進め方（要件の整理 → 計画 → TDD → レビュー） |
 | 文書レビュー基盤 | `.claude/agents` `commands` `skills`、`config/`、`scripts/`、`docs/ai-design-review-*.md` | 設計書を 設計 → レビュー → 修正 → 再レビュー → Quality Gate で仕上げる（`/run-cycle` など） |
 | hook | `.claude/hooks/`、`.claude/settings.json` | 危ない操作を止める、文書を検査する、作業終了時にチェックを走らせる |
-| チェックの入り口 | `scripts/check.py` | Stop hook と CI が共通で呼ぶ。複製先で自分のコマンドを足す |
-| CI | `.github/workflows/ci.yml` | feature ブランチへの push では形式チェックと `check.py --quick`。PR と `main` への push では、それに `FULL` を加えた全部（ジョブ名 `check`。ブランチ保護で必須にする） |
+| チェックの入り口 | `scripts/check.py` | Stop hook と CI が共通で呼ぶ。`QUICK` は lint・型検査・単体テスト、`FULL` はビルドとビルド後のテスト |
+| CI | `.github/workflows/ci.yml` | feature ブランチへの push では形式チェックと `check.py --quick`。PR と `main` への push では全部（ジョブ名 `check`。ブランチ保護で必須にする） |
 | 進捗ダッシュボード | `scripts/dashboard/`、`docs/status/status.yaml`、`/dashboard` | 計画書のチェックと台帳から、目的・成果・課題・リスクを1枚の HTML にまとめる |
-
-## 複製のしかた
-
-GitHub では自分のリポジトリを同じアカウントに fork できないので、**Template repository** として使う。
-
-1. このリポジトリの GitHub の **Settings → General** で **Template repository** にチェックを入れる（最初の1回だけ）。
-2. リポジトリのトップで **Use this template → Create a new repository** を押して、新しいリポジトリを作る。
-3. 新しいリポジトリを clone して、下の「複製後にやること」を進める。
-
-## 複製後にやること
-
-- [ ] `CLAUDE.md` の「複製先で埋める」欄（プロジェクト概要、言語・ビルド・テスト、固有の制約）を書く
-- [ ] `scripts/check.py` の `QUICK`（速いもの: lint、単体テスト）と `FULL`（重いもの: フルビルド、結合テスト）に自分のコマンドを足す。空のままだと `check.py` が失敗し、Stop hook と CI も止まる（`BASE` はベース自身のテストなので、そのまま残す）
-- [ ] 文書レビュー基盤を使うなら、`config/projects/example.yaml` をコピーして `config/projects/<project>.yaml` を作る
-- [ ] `docs/status/status.yaml` に、そのプロジェクトの目的とリスクを書く
-- [ ] GitHub に push したら、`bash scripts/setup/protect_main.sh` で `main` を保護する（PR 必須、CI の `check` 合格必須、force push 禁止。管理者にも適用）
-- [ ] ベース専用のものを消す: `.github/workflows/ci.yml` の「ベース専用」ステップ、`scripts/ci/check_no_project_names.py`、`tests/hooks/test_project_names.py`、目印ファイル `.ai-base`（消し忘れても、origin が違うので免除にはならない）
-- [ ] `docs/superpowers/` の中身（このベース自身の設計書と計画）を消す
-- [ ] 言語ごとの `.gitignore` を追記する
-- [ ] この README を、そのプロジェクトの README に書き換える
 
 ## 進捗ダッシュボード
 
@@ -69,9 +73,9 @@ python3 scripts/check.py --quick
 python3 scripts/check.py
 ```
 
-`--quick` は `BASE`（ベース自身のテスト）と `QUICK` を、引数なしはそれに `FULL` を加えて実行する。複製先で `QUICK`（引数なしのときは `FULL` も）が空なら失敗する。ベースのリポジトリだけは、`.ai-base` に書いた `owner/name` と origin が一致するので免除される。
+`--quick` は `BASE`（ベースから受け継いだ hook とスクリプトのテスト）と `QUICK` を、引数なしはそれに `FULL` を加えて実行する。
 
-テストは Python 3 の標準ライブラリだけで動く（pytest などは不要）。個別に回すときは `python3 tests/run_tests.py tests/hooks` のように、テストのディレクトリを渡す。
+`BASE` のテストは Python 3 の標準ライブラリだけで動く。個別に回すときは `python3 tests/run_tests.py tests/hooks` のように、テストのディレクトリを渡す。
 
 ## Windows で使う場合
 

@@ -42,14 +42,14 @@
 - Produces: npm スクリプト `lint`（`eslint .`）、`check`（`astro check`）、`test`（`vitest run tests/unit`）、`build`（`astro build`）、`test:build`（`vitest run tests/build`）
 - Produces: `QUICK = [["npm","run","lint"], ["npm","run","check"], ["npm","test"]]`、`FULL = [["npm","run","build"], ["npm","run","test:build"]]`
 
-- [ ] **Step 1:** 手元の Node を直す。`node --version` が `libsimdjson.33.dylib` が見つからずに落ちる（Homebrew の simdjson が更新され、node が古いまま）。`brew upgrade node` を実行する。Expected: `node --version` が `v26.` で始まる。
-- [ ] **Step 2:** README の「複製後にやること」のうち、プロジェクトに依存しないものを行う: ベース専用のファイルを消す（上の Delete）、`ci.yml` の「ベース専用」ステップを消す、ベースの設計書と計画を消す（この計画と `2026-11-30-flagpedia-design.md` は残す）。
-- [ ] **Step 3:** Astro を手で組む（`npm create astro` の対話は使わない）。`.nvmrc` は `26`。`astro.config.mjs` に `site: 'https://taku0310.github.io'`、`base: '/ai-flagpedia'`、`trailingSlash: 'always'`。`.gitignore` に `node_modules/`、`dist/`、`.astro/` を足す。仮の `index.astro` は「ai-flagpedia」と出すだけ。
-- [ ] **Step 4:** `vitest.config.ts` と `tests/unit/smoke.test.ts`（`expect(1).toBe(1)` ではなく、`astro.config.mjs` の `base` が `'/ai-flagpedia'` であることを読む）を書き、`tests/build/` は Task 3 まで空でも `vitest run tests/build --passWithNoTests` で通るようにする。
-- [ ] **Step 5:** `scripts/check.py` の `QUICK` / `FULL` に上の Interfaces のコマンドを登録する。`ci.yml` の `quick` と `check` の両ジョブで、`check.py` の前に `actions/setup-node@v4`（`node-version-file: .nvmrc`、`cache: npm`）と `npm ci` を足す。
-- [ ] **Step 6:** `CLAUDE.md` のプロジェクト概要・言語・ビルド・テスト・固有の制約を、設計書の「目的」「道具」「チェック」と Global Constraints から埋める。`README.md` を ai-flagpedia の説明（何か、開き方、`npm run dev`、チェックの実行）に書き換える。
-- [ ] **Step 7:** Run: `python3 scripts/check.py`。Expected: 終了コード 0（BASE、QUICK、FULL がすべて通る）。`--quick` が 60 秒以内であることも確かめる。
-- [ ] **Step 8:** コミットする。
+- [x] **Step 1:** 手元の Node を直す。`node --version` が `libsimdjson.33.dylib` が見つからずに落ちる（Homebrew の simdjson が更新され、node が古いまま）。`brew upgrade node` を実行する。Expected: `node --version` が `v26.` で始まる。
+- [x] **Step 2:** README の「複製後にやること」のうち、プロジェクトに依存しないものを行う: ベース専用のファイルを消す（上の Delete）、`ci.yml` の「ベース専用」ステップを消す、ベースの設計書と計画を消す（この計画と `2026-11-30-flagpedia-design.md` は残す）。
+- [x] **Step 3:** Astro を手で組む（`npm create astro` の対話は使わない）。`.nvmrc` は `26`。`astro.config.mjs` に `site: 'https://taku0310.github.io'`、`base: '/ai-flagpedia'`、`trailingSlash: 'always'`。`.gitignore` に `node_modules/`、`dist/`、`.astro/` を足す。仮の `index.astro` は「ai-flagpedia」と出すだけ。
+- [x] **Step 4:** `vitest.config.ts` と `tests/unit/smoke.test.ts`（`expect(1).toBe(1)` ではなく、`astro.config.mjs` の `base` が `'/ai-flagpedia'` であることを読む）を書き、`tests/build/` は Task 3 まで空でも `vitest run tests/build --passWithNoTests` で通るようにする。
+- [x] **Step 5:** `scripts/check.py` の `QUICK` / `FULL` に上の Interfaces のコマンドを登録する。`ci.yml` の `quick` と `check` の両ジョブで、`check.py` の前に `actions/setup-node@v4`（`node-version-file: .nvmrc`、`cache: npm`）と `npm ci` を足す。
+- [x] **Step 6:** `CLAUDE.md` のプロジェクト概要・言語・ビルド・テスト・固有の制約を、設計書の「目的」「道具」「チェック」と Global Constraints から埋める。`README.md` を ai-flagpedia の説明（何か、開き方、`npm run dev`、チェックの実行）に書き換える。
+- [x] **Step 7:** Run: `python3 scripts/check.py`。Expected: 終了コード 0（BASE、QUICK、FULL がすべて通る）。`--quick` が 60 秒以内であることも確かめる。
+- [x] **Step 8:** コミットする。
 
 ### Task 2: 国のデータのスキーマと検査
 

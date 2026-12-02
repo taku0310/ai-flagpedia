@@ -24,3 +24,8 @@ __pycache__/
 
 # Generated output (progress dashboard)
 build/
+
+# Node / Astro
+node_modules/
+dist/
+.astro/

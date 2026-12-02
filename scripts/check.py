@@ -35,11 +35,14 @@ BASE: list[list[str]] = [
 ]
 
 QUICK: list[list[str]] = [
-    # e.g. ["npm", "run", "lint"], ["swift", "test"]
+    ["npm", "run", "lint"],
+    ["npm", "run", "check"],
+    ["npm", "test"],
 ]
 
 FULL: list[list[str]] = [
-    # e.g. ["npm", "run", "build"], ["xcodebuild", "test", "-scheme", "App"]
+    ["npm", "run", "build"],
+    ["npm", "run", "test:build"],
 ]
 
 EMPTY_MESSAGE = (
