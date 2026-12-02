@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { CONTINENTS } from '../../lib/continents';
+import { withBase } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const countries = await getCollection('countries');
+  return countries.map((c) => ({ params: { code: c.id }, props: { country: c } }));
+}
+
+const { country } = Astro.props;
+const { Content } = await render(country);
+const continent = CONTINENTS.find((c) => c.id === country.data.continent)!;
+---
+<Base title={country.data.name}>
+  <h1>{country.data.name}</h1>
+  <figure>
+    <img src={withBase(country.data.flag)} alt={`${country.data.name}の国旗`} width="480" height="320" />
+    <figcaption>採用: {country.data.adopted}</figcaption>
+  </figure>
+  <Content />
+  <h2>出典</h2>
+  <ul>
+    {country.data.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}
+  </ul>
+  <p><a href={withBase(`/${continent.id}/`)}>← {continent.name}に戻る</a></p>
+</Base>
+
+<style>
+  figure {
+    margin: 1rem 0;
+  }
+  figure img {
+    width: 100%;
+    max-width: 30rem;
+    border: 1px solid #8884;
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CONTINENTS, type ContinentId } from '../../lib/continents';
+import { countriesOf } from '../../lib/countries';
+import { withBase } from '../../lib/url';
+
+export function getStaticPaths() {
+  return CONTINENTS.map((c) => ({ params: { continent: c.id }, props: { id: c.id, name: c.name } }));
+}
+
+const { id, name } = Astro.props as { id: ContinentId; name: string };
+const countries = await countriesOf(id);
+---
+<Base title={name}>
+  <h1>{name}</h1>
+  {countries.length === 0 ? (
+    <p>準備中です。この大陸の国旗はまだありません。</p>
+  ) : (
+    <ul class="tiles">
+      {countries.map((c) => (
+        <li data-country-name={c.data.name}>
+          <a href={withBase(`/countries/${c.id}/`)}>
+            <img src={withBase(c.data.flag)} alt={`${c.data.name}の国旗`} width="160" height="107" loading="lazy" />
+            <span>{c.data.name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+  <p><a href={withBase('/')}>← 大陸の一覧に戻る</a></p>
+</Base>
+
+<style>
+  .tiles {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap: 1rem;
+  }
+  .tiles a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    text-decoration: none;
+    color: inherit;
+  }
+  .tiles img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+    border: 1px solid #8884;
+  }
+</style>

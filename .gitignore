@@ -23,4 +23,9 @@ __pycache__/
 .superpowers/
 
 # Generated output (progress dashboard)
-build/
+/build/
+
+# Node / Astro
+node_modules/
+dist/
+.astro/

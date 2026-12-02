@@ -35,11 +35,14 @@ BASE: list[list[str]] = [
 ]
 
 QUICK: list[list[str]] = [
-    # e.g. ["npm", "run", "lint"], ["swift", "test"]
+    ["npm", "run", "lint"],
+    ["npm", "run", "check"],
+    ["npm", "test"],
 ]
 
 FULL: list[list[str]] = [
-    # e.g. ["npm", "run", "build"], ["xcodebuild", "test", "-scheme", "App"]
+    ["npm", "run", "build"],
+    ["npm", "run", "test:build"],
 ]
 
 EMPTY_MESSAGE = (
@@ -89,7 +92,8 @@ def main(argv: list[str]) -> int:
     env = {**os.environ, "AI_BASE_IN_CHECK": "1"}
     for cmd in commands:
         print(f"$ {' '.join(cmd)}", flush=True)
-        result = subprocess.run(cmd, cwd=REPO_ROOT, env=env)
+        # stdin is always empty: some tools (astro check) wait forever on an inherited open stdin.
+        result = subprocess.run(cmd, cwd=REPO_ROOT, env=env, stdin=subprocess.DEVNULL)
         if result.returncode != 0:
             print(f"FAILED ({result.returncode}): {' '.join(cmd)}", flush=True)
             return result.returncode
