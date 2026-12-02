@@ -64,7 +64,7 @@
 - Produces: `checkBody(body: string): string[]` — 欠けている見出しごとに1件のエラー文
 - Produces: `checkCountryFile(filePath: string, publicDir: string): string[]` — frontmatter（gray-matter で読む）をスキーマで検査し、`code.toLowerCase()` とファイル名の一致、`publicDir + flag` の存在、`checkBody` を合わせたエラーの一覧。問題なしは `[]`
 
-- [ ] **Step 1: 失敗するテストを書く**（`tests/unit/validate.test.ts`）
+- [x] **Step 1: 失敗するテストを書く**（`tests/unit/validate.test.ts`）
 
 ```ts
 test('見出しがそろっていれば問題なし', () => {
@@ -83,12 +83,12 @@ test('大陸の綴り違いを落とす', () => { /* continent: Europe */ });
 test('正しいファイルは問題なし', () => { /* fixtures/dk.md と fixtures/public/flags/dk.svg */ });
 ```
 
-- [ ] **Step 2:** Run: `npm test`。Expected: `validate.test.ts` が FAIL（関数が未定義）。
-- [ ] **Step 3:** `continents.ts`、`schema.ts`、`validate.ts` を実装する。`url` は `z.string().url()` に加えて `https?://` で始まること。`adopted` は空でない文字列。
-- [ ] **Step 4:** `content.config.ts` で `countries` コレクションを `glob({ pattern: '*.md', base: './src/content/countries' })` と `countrySchema` で定義する。
-- [ ] **Step 5:** `tests/unit/content.test.ts` を書く: `src/content/countries/*.md` のすべてで `checkCountryFile(...)` が `[]`。国が0件でも通る（第1段階の本文は Task 5 で入る）。
-- [ ] **Step 6:** Run: `npm test` と `python3 scripts/check.py --quick`。Expected: PASS。
-- [ ] **Step 7:** コミットする。
+- [x] **Step 2:** Run: `npm test`。Expected: `validate.test.ts` が FAIL（関数が未定義）。
+- [x] **Step 3:** `continents.ts`、`schema.ts`、`validate.ts` を実装する。`url` は `z.string().url()` に加えて `https?://` で始まること。`adopted` は空でない文字列。
+- [x] **Step 4:** `content.config.ts` で `countries` コレクションを `glob({ pattern: '*.md', base: './src/content/countries' })` と `countrySchema` で定義する。
+- [x] **Step 5:** `tests/unit/content.test.ts` を書く: `src/content/countries/*.md` のすべてで `checkCountryFile(...)` が `[]`。国が0件でも通る（第1段階の本文は Task 5 で入る）。
+- [x] **Step 6:** Run: `npm test` と `python3 scripts/check.py --quick`。Expected: PASS。
+- [x] **Step 7:** コミットする。
 
 ### Task 3: 画面（トップ・大陸・国）
 
