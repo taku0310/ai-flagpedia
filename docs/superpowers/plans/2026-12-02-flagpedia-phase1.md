@@ -122,7 +122,7 @@ test('大陸ページの国が五十音順', ...);                       // Intl
 **Files:**
 - Create: `.github/workflows/deploy.yml`
 
-- [ ] **Step 1:** `deploy.yml` を書く: `on: push: branches: [main]` と `workflow_dispatch`。`actions/setup-node`（`.nvmrc`）、`npm ci`、`npm run build`、`actions/upload-pages-artifact@v3`（`path: dist`）、`actions/deploy-pages@v4`。`permissions: pages: write, id-token: write, contents: read`。
+- [x] **Step 1:** `deploy.yml` を書く: `on: push: branches: [main]` と `workflow_dispatch`。`actions/setup-node`（`.nvmrc`）、`npm ci`、`npm run build`、`actions/upload-pages-artifact@v3`（`path: dist`）、`actions/deploy-pages@v4`。`permissions: pages: write, id-token: write, contents: read`。
 - [ ] **Step 2:** ユーザーに、GitHub の Settings → Pages → Source を「GitHub Actions」にしてもらう（リポジトリの設定の変更なので、ユーザーが行う）。
 - [ ] **Step 3:** ここまでを push して PR を作り（draft）、CI の `check` が合格することを確かめる。ユーザーにマージを頼む。
 - [ ] **Step 4:** マージ後、`deploy` が成功し、`https://taku0310.github.io/ai-flagpedia/` でトップと「準備中」の大陸ページが開くことを確かめる。
