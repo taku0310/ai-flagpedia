@@ -18,5 +18,10 @@
 | fm.svg | [Flag of the Federated States of Micronesia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Federated_States_of_Micronesia.svg) | パブリックドメイン | 2026-12-05 |
 | mh.svg | [Flag of the Marshall Islands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Marshall_Islands.svg) | パブリックドメイン | 2026-12-05 |
 | pw.svg | [Flag of Palau.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Palau.svg) | パブリックドメイン | 2026-12-05 |
+| dk.svg | [Flag of Denmark.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Denmark.svg) | パブリックドメイン | 2026-12-06 |
+| se.svg | [Flag of Sweden.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sweden.svg) | パブリックドメイン | 2026-12-06 |
+| no.svg | [Flag of Norway.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg) | パブリックドメイン | 2026-12-06 |
+| fi.svg | [Flag of Finland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Finland.svg) | パブリックドメイン | 2026-12-06 |
+| is.svg | [Flag of Iceland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Iceland.svg) | パブリックドメイン | 2026-12-06 |
 
-サモア（ws）とパラオ（pw）以外のファイルには、Commons で「insignia」（国の記章で、使い方が法律で制限されることがある）の注意書きが付いている。著作権の制限ではない。
+サモア（ws）とパラオ（pw）以外のファイル（北欧5か国を含む）には、Commons で「insignia」（国の記章で、使い方が法律で制限されることがある）の注意書きが付いている。著作権の制限ではない。
