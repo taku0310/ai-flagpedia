@@ -56,14 +56,19 @@ def main(argv: list[str]) -> int:
     errors: list[str] = []
     checked = 0
     loaded: dict[Path, dict] = {}
-    for path in sorted((root / ".claude").rglob("*.json")):
+    worktrees = root / ".claude" / "worktrees"  # 別セッションの作業コピー（node_modules を含む）は対象外
+
+    def _own(paths):
+        return sorted(p for p in paths if not p.is_relative_to(worktrees))
+
+    for path in _own((root / ".claude").rglob("*.json")):
         checked += 1
         try:
             json.loads(path.read_text(encoding="utf-8"))
         except ValueError as e:
             errors.append(f"{path.relative_to(root)}: {e}")
     for base in (root / "config", root / ".claude"):
-        for path in sorted(p for ext in ("*.yaml", "*.yml") for p in base.rglob(ext)):
+        for path in _own(p for ext in ("*.yaml", "*.yml") for p in base.rglob(ext)):
             checked += 1
             try:
                 data = load_simple_yaml(path)

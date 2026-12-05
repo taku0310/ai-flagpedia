@@ -18,6 +18,14 @@ def test_validate_configs_detects_broken_json(tmp_path):
     assert _run("validate_configs.py", tmp_path).returncode == 0
 
 
+def test_validate_configs_ignores_worktrees(tmp_path):
+    wt = tmp_path / ".claude" / "worktrees" / "w" / "node_modules"
+    wt.mkdir(parents=True)
+    (wt / "x.json").write_text("{")
+    (wt / "y.yml").write_text("key: [unsupported\n")
+    assert _run("validate_configs.py", tmp_path).returncode == 0
+
+
 def test_validate_configs_detects_broken_yaml(tmp_path):
     (tmp_path / "config").mkdir()
     (tmp_path / "config" / "a.yaml").write_text("key: [unsupported\n")
