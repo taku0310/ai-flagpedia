@@ -1,6 +1,6 @@
 # オセアニア14か国 本文の照合と確認（2026-12-05）
 
-下書き: `docs/content-drafts/oceania/<code>.md`（Vite 版ブランチ `claude/branch-name-question-aa2fbd` の `src/data/entries/oceania.ts` から移し、出典を読み直して「経緯」「政治・歴史の背景」を補った）
+本文: `src/content/countries/<code>.md`（2026-12-05、ユーザーの確認のあとで下書きの置き場所 `docs/content-drafts/oceania/` から移した。Vite 版ブランチ `claude/branch-name-question-aa2fbd` の `src/data/entries/oceania.ts` から移し、出典を読み直して「経緯」「政治・歴史の背景」を補った）
 
 ## 確認の状態
 
