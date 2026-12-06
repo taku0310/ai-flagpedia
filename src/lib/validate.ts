@@ -1,6 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import matter from 'gray-matter';
+import type { ContinentId } from './continents';
+import { mapCountryByCode } from './map/data';
 import { countrySchema } from './schema';
 
 export const REQUIRED_HEADINGS = ['経緯', 'デザインの意味', '政治・歴史の背景'] as const;
@@ -36,4 +38,14 @@ export function checkCountryFile(filePath: string, publicDir: string): string[] 
   }
   errors.push(...checkBody(content));
   return errors.map((e) => `${basename(filePath)}: ${e}`);
+}
+
+/** 国の code と continent が地図データと合っているか。問題がなければ []。 */
+export function checkCountryAgainstMap(code: string, continent: ContinentId): string[] {
+  const entry = mapCountryByCode(code.toUpperCase());
+  if (!entry) return [`code: ${code} が地図データにない`];
+  if (entry.continent !== continent) {
+    return [`continent: ${continent} が地図データの大陸 ${entry.continent ?? 'なし'} と合わない`];
+  }
+  return [];
 }

@@ -29,3 +29,6 @@ __pycache__/
 node_modules/
 dist/
 .astro/
+
+# Downloaded raw data
+.cache/

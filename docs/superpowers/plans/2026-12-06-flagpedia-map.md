@@ -52,7 +52,7 @@
   - `loadMapCountries(): MapCountry[]`、`mapCountryByCode(code: string): MapCountry | undefined`（`src/lib/map/data.ts`。JSON を import して返す）
   - `checkCountryAgainstMap(code: string, continent: ContinentId): string[]`（`src/lib/validate.ts`。問題がなければ `[]`）
 
-- [ ] **Step 1: 失敗するテストを書く（`tests/unit/map-data.test.ts`）**
+- [x] **Step 1: 失敗するテストを書く（`tests/unit/map-data.test.ts`）**
 
 ```ts
 test('continentOf: UN M49 の6大陸に振り分ける', () => {
@@ -99,25 +99,25 @@ test('checkCountryAgainstMap: 地図にないコードと大陸の食い違い�
 
 `tests/unit/content.test.ts` の既存テストの中で、各国のファイルに `checkCountryAgainstMap` もかける（frontmatter を gray-matter で読み、`code` と `continent` を渡す）。
 
-- [ ] **Step 2: テストを実行して失敗を確かめる**
+- [x] **Step 2: テストを実行して失敗を確かめる**
 
 Run: `npx vitest run tests/unit/map-data.test.ts`
 Expected: FAIL（`continentOf` などが見つからない）
 
-- [ ] **Step 3: 地図データのダウンロードの許可を取る**
+- [x] **Step 3: 地図データのダウンロードの許可を取る**
 
 取得元の候補: `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_admin_0_countries.geojson`。HEAD リクエストでサイズを確かめ、ファイル名・取得元・サイズ・ライセンス（パブリックドメイン）をユーザーに示して許可を取る。許可のあとで `.cache/natural-earth/` に置く（`.gitignore` 済み、コミットしない）。属性 `ISO_A2_EH` `NAME_JA` `REGION_UN` `SUBREGION` があることを確かめる。
 
-- [ ] **Step 4: `continentOf`、`UN_MEMBERS`、変換スクリプト、`loadMapCountries` / `mapCountryByCode`、`checkCountryAgainstMap` を実装する**
+- [x] **Step 4: `continentOf`、`UN_MEMBERS`、変換スクリプト、`loadMapCountries` / `mapCountryByCode`、`checkCountryAgainstMap` を実装する**
 
 変換スクリプト `scripts/map/build-map.mjs`: mapshaper の API（`mapshaper.applyCommands`）で簡略化し（`-simplify` は小さな島国が消えない設定にする: `keep-shapes`）、座標を小数2桁に丸め、属性を `MapCountry` の形にして `src/data/map/countries.json` に書く。`member` は `UN_MEMBERS` に含まれるかで決める。`countries.json` の大きさは 1MB 以下を目安にする。`src/data/map/SOURCES.md` に取得元 URL、版（v5.1.2）、ライセンス、標準版を使っている旨、作り直す手順（`npm run map:build`）を書く。
 
-- [ ] **Step 5: テストを実行して通ることを確かめる**
+- [x] **Step 5: テストを実行して通ることを確かめる**
 
 Run: `npx vitest run tests/unit`
 Expected: PASS。「加盟国193か国がすべて地図データにある」が落ちた場合、足りない国を一覧にしてユーザーに報告し、指示を待つ（テストを緩めない）
 
-- [ ] **Step 6: コミット**
+- [x] **Step 6: コミット**
 
 ```bash
 git add .gitignore package.json package-lock.json scripts/map src/data/map src/lib/map src/lib/un-members.ts src/lib/validate.ts tests/unit
