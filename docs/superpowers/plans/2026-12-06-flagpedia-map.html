@@ -77,7 +77,7 @@
 <li class="sub"><code>checkCountryAgainstMap(code: string, continent: ContinentId): string[]</code>（<code>src/lib/validate.ts</code>。問題がなければ <code>[]</code>）</li>
 </ul>
 <ul>
-<li>[ ] <strong>Step 1: 失敗するテストを書く（<code>tests/unit/map-data.test.ts</code>）</strong></li>
+<li>[x] <strong>Step 1: 失敗するテストを書く（<code>tests/unit/map-data.test.ts</code>）</strong></li>
 </ul>
 <pre>test('continentOf: UN M49 の6大陸に振り分ける', () =&gt; {
   expect(continentOf('Europe', 'Eastern Europe')).toBe('europe');
@@ -121,25 +121,25 @@ test('checkCountryAgainstMap: 地図にないコードと大陸の食い違い�
 });</pre>
 <p><code>tests/unit/content.test.ts</code> の既存テストの中で、各国のファイルに <code>checkCountryAgainstMap</code> もかける（frontmatter を gray-matter で読み、<code>code</code> と <code>continent</code> を渡す）。</p>
 <ul>
-<li>[ ] <strong>Step 2: テストを実行して失敗を確かめる</strong></li>
+<li>[x] <strong>Step 2: テストを実行して失敗を確かめる</strong></li>
 </ul>
 <p>Run: <code>npx vitest run tests/unit/map-data.test.ts</code></p>
 <p>Expected: FAIL（<code>continentOf</code> などが見つからない）</p>
 <ul>
-<li>[ ] <strong>Step 3: 地図データのダウンロードの許可を取る</strong></li>
+<li>[x] <strong>Step 3: 地図データのダウンロードの許可を取る</strong></li>
 </ul>
 <p>取得元の候補: <code>https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_admin_0_countries.geojson</code>。HEAD リクエストでサイズを確かめ、ファイル名・取得元・サイズ・ライセンス（パブリックドメイン）をユーザーに示して許可を取る。許可のあとで <code>.cache/natural-earth/</code> に置く（<code>.gitignore</code> 済み、コミットしない）。属性 <code>ISO_A2_EH</code> <code>NAME_JA</code> <code>REGION_UN</code> <code>SUBREGION</code> があることを確かめる。</p>
 <ul>
-<li>[ ] <strong>Step 4: <code>continentOf</code>、<code>UN_MEMBERS</code>、変換スクリプト、<code>loadMapCountries</code> / <code>mapCountryByCode</code>、<code>checkCountryAgainstMap</code> を実装する</strong></li>
+<li>[x] <strong>Step 4: <code>continentOf</code>、<code>UN_MEMBERS</code>、変換スクリプト、<code>loadMapCountries</code> / <code>mapCountryByCode</code>、<code>checkCountryAgainstMap</code> を実装する</strong></li>
 </ul>
 <p>変換スクリプト <code>scripts/map/build-map.mjs</code>: mapshaper の API（<code>mapshaper.applyCommands</code>）で簡略化し（<code>-simplify</code> は小さな島国が消えない設定にする: <code>keep-shapes</code>）、座標を小数2桁に丸め、属性を <code>MapCountry</code> の形にして <code>src/data/map/countries.json</code> に書く。<code>member</code> は <code>UN_MEMBERS</code> に含まれるかで決める。<code>countries.json</code> の大きさは 1MB 以下を目安にする。<code>src/data/map/SOURCES.md</code> に取得元 URL、版（v5.1.2）、ライセンス、標準版を使っている旨、作り直す手順（<code>npm run map:build</code>）を書く。</p>
 <ul>
-<li>[ ] <strong>Step 5: テストを実行して通ることを確かめる</strong></li>
+<li>[x] <strong>Step 5: テストを実行して通ることを確かめる</strong></li>
 </ul>
 <p>Run: <code>npx vitest run tests/unit</code></p>
 <p>Expected: PASS。「加盟国193か国がすべて地図データにある」が落ちた場合、足りない国を一覧にしてユーザーに報告し、指示を待つ（テストを緩めない）</p>
 <ul>
-<li>[ ] <strong>Step 6: コミット</strong></li>
+<li>[x] <strong>Step 6: コミット</strong></li>
 </ul>
 <pre>git add .gitignore package.json package-lock.json scripts/map src/data/map src/lib/map src/lib/un-members.ts src/lib/validate.ts tests/unit
 git commit -m "地図データ: Natural Earth 1:50m を取り込み、国のデータと照合する"</pre>
@@ -164,7 +164,7 @@ git commit -m "地図データ: Natural Earth 1:50m を取り込み、国のデ�
 <li class="sub"><code>MARKER_MAX_AREA: number</code>（px²。投影後の面積がこれ未満の加盟国に目印を付ける）</li>
 </ul>
 <ul>
-<li>[ ] <strong>Step 1: 失敗するテストを書く（<code>tests/unit/map-build.test.ts</code>）</strong></li>
+<li>[x] <strong>Step 1: 失敗するテストを書く（<code>tests/unit/map-build.test.ts</code>）</strong></li>
 </ul>
 <pre>const written = new Map([['DK', 'デンマーク']]);
 test('世界: 加盟国はすべて state が continent、加盟国でない形は inert', () =&gt; {
@@ -202,12 +202,12 @@ test.each(CONTINENTS.map((c) =&gt; c.id))('%s: その大陸の加盟国の重心
 });</pre>
 <p><code>centroidIn(m, code)</code> はテスト内のヘルパー: その国の目印があれば目印の位置、なければ <code>MapShape.d</code> を含む要素の重心（<code>build.ts</code> から <code>projectedCentroid(view, code): [number, number]</code> を export して使ってよい。その場合は Produces に足す）。</p>
 <ul>
-<li>[ ] <strong>Step 2: テストを実行して失敗を確かめる</strong></li>
+<li>[x] <strong>Step 2: テストを実行して失敗を確かめる</strong></li>
 </ul>
 <p>Run: <code>npx vitest run tests/unit/map-build.test.ts</code></p>
 <p>Expected: FAIL</p>
 <ul>
-<li>[ ] <strong>Step 3: <code>views.ts</code> と <code>build.ts</code> を実装する</strong></li>
+<li>[x] <strong>Step 3: <code>views.ts</code> と <code>build.ts</code> を実装する</strong></li>
 </ul>
 <ul>
 <li>世界: <code>geoNaturalEarth1()</code> を幅 1000 に <code>fitWidth</code>、南極を除いて fit する</li>
@@ -217,12 +217,12 @@ test.each(CONTINENTS.map((c) =&gt; c.id))('%s: その大陸の加盟国の重心
 <li>本文がある国だけでなく、大陸外の形も描く（周りの陸地が見えるように）。ただし viewBox に入らない形は省く</li>
 </ul>
 <ul>
-<li>[ ] <strong>Step 4: テストを実行して通ることを確かめる</strong></li>
+<li>[x] <strong>Step 4: テストを実行して通ることを確かめる</strong></li>
 </ul>
 <p>Run: <code>npx vitest run tests/unit</code></p>
 <p>Expected: PASS</p>
 <ul>
-<li>[ ] <strong>Step 5: コミット</strong></li>
+<li>[x] <strong>Step 5: コミット</strong></li>
 </ul>
 <pre>git add src/lib/map tests/unit/map-build.test.ts
 git commit -m "地図: ページごとの投影と、描く形・目印の組み立て"</pre>
@@ -241,16 +241,16 @@ git commit -m "地図: ページごとの投影と、描く形・目印の組み
 <li class="sub"><code>linkTo: 'continent'</code>: 同じ大陸の形を <code>&lt;a href={withBase(</code>/${continent}/<code>)} aria-label={大陸名}&gt;</code> の中の <code>&lt;g&gt;</code> にまとめる（トップ用）</li>
 <li class="sub"><code>linkTo: 'country'</code>: <code>state === 'written'</code> の形と目印だけを <code>&lt;a href={withBase(</code>/countries/${code小文字}/<code>)} aria-label={name}&gt;</code> で包む</li>
 <li class="sub">すべての形と目印に <code>data-code</code>（大文字）と <code>data-state</code> を付け、<code>&lt;title&gt;</code> に名前を入れる</li>
-<li class="sub"><code>&lt;svg role="img" aria-label={label} viewBox=...&gt;</code></li>
+<li class="sub"><code>&lt;svg role={linkTo === 'none' ? 'img' : 'group'} aria-label={label} viewBox=...&gt;</code>（リンクを含む地図は <code>group</code>。<code>img</code> だと中のリンクの名前が読み上げられないことがある）</li>
 <li class="sub"><code>writtenMap(): Promise&lt;Map&lt;string, string&gt;&gt;</code>（<code>src/lib/countries.ts</code> に足す。全大陸の本文がある国のコード → name）</li>
 <li class="sub">CSS 変数（<code>tokens.css</code>）: <code>--ocean --ocean-deep --grid --hi --paper --ink --c-asia --c-europe --c-africa --c-north-america --c-south-america --c-oceania</code></li>
 </ul>
 <ul>
-<li>[ ] <strong>Step 1: 失敗するビルド後テストを足す（<code>tests/build/pages.test.ts</code>）</strong></li>
+<li>[x] <strong>Step 1: 失敗するビルド後テストを足す（<code>tests/build/pages.test.ts</code>）</strong></li>
 </ul>
 <pre>test('トップに世界地図があり、地図から6大陸へ移れる', () =&gt; {
   const top = html('index.html');
-  expect(top).toMatch(/&lt;svg[^&gt;]*role="img"[^&gt;]*aria-label="世界地図"/);
+  expect(top).toMatch(/&lt;svg[^&gt;]*role="group"[^&gt;]*aria-label="世界地図"/);
   for (const c of CONTINENTS) expect(top).toMatch(new RegExp(`&lt;a[^&gt;]*href="/ai-flagpedia/${c.id}/"[^&gt;]*aria-label="${c.name}"`));
 });
 test('トップに大陸のボタンも6つある（地図を使わなくても選べる）', () =&gt; {
@@ -261,12 +261,12 @@ test('Zen Maru Gothic を読み込む', () =&gt; {
   expect(html('index.html')).toContain('family=Zen+Maru+Gothic');
 });</pre>
 <ul>
-<li>[ ] <strong>Step 2: 実行して失敗を確かめる</strong></li>
+<li>[x] <strong>Step 2: 実行して失敗を確かめる</strong></li>
 </ul>
 <p>Run: <code>npm run build &amp;&amp; npm run test:build</code></p>
 <p>Expected: FAIL（地図がない）</p>
 <ul>
-<li>[ ] <strong>Step 3: <code>tokens.css</code>、<code>Base.astro</code>、<code>MapSvg.astro</code>、トップを実装する</strong></li>
+<li>[x] <strong>Step 3: <code>tokens.css</code>、<code>Base.astro</code>、<code>MapSvg.astro</code>、トップを実装する</strong></li>
 </ul>
 <ul>
 <li><code>Base.astro</code>: Google Fonts の <code>&lt;link&gt;</code>（<code>preconnect</code> 付き、<code>display=swap</code>、ウェイト 500;900）、<code>tokens.css</code> の読み込み、背景は <code>--ocean</code>、文字は白。ヘッダーは「ai-flagpedia」を丸ゴシック 900 で。<code>color-scheme: light dark</code> は外す</li>
@@ -276,16 +276,16 @@ test('Zen Maru Gothic を読み込む', () =&gt; {
 <li><code>prefers-reduced-motion: reduce</code> では <code>transition: none</code></li>
 </ul>
 <ul>
-<li>[ ] <strong>Step 4: 実行して通ることを確かめる</strong></li>
+<li>[x] <strong>Step 4: 実行して通ることを確かめる</strong></li>
 </ul>
 <p>Run: <code>npm run build &amp;&amp; npm run test:build</code></p>
 <p>Expected: PASS（既存の「すべての href と src が /ai-flagpedia/ で始まる」も含めて）</p>
 <ul>
-<li>[ ] <strong>Step 5: 見た目を確かめる</strong></li>
+<li>[x] <strong>Step 5: 見た目を確かめる</strong></li>
 </ul>
 <p><code>npm run dev</code> を Browser ペインで開き、幅 1280 と 375 でスクリーンショットを撮る。大陸に乗せると明るくなり、名前が出ること、Tab キーで大陸を順に選べてフォーカスが見えることを確かめる。設計書の見本（教室の掛け地図）と比べて違和感があれば直す。</p>
 <ul>
-<li>[ ] <strong>Step 6: コミット</strong></li>
+<li>[x] <strong>Step 6: コミット</strong></li>
 </ul>
 <pre>git add src tests/build
 git commit -m "画面: 教室の掛け地図の配色と、トップの世界地図"</pre>
@@ -304,10 +304,10 @@ git commit -m "画面: 教室の掛け地図の配色と、トップの世界地
 <li class="sub">タイルの <code>&lt;li&gt;</code> には <code>data-code</code> を付ける（既存の <code>data-country-name</code> は残す）</li>
 </ul>
 <ul>
-<li>[ ] <strong>Step 1: 失敗するビルド後テストを足す</strong></li>
+<li>[x] <strong>Step 1: 失敗するビルド後テストを足す</strong></li>
 </ul>
 <pre>test.each(CONTINENTS.map((c) =&gt; [c.id, c.name]))('%s の大陸ページに拡大地図がある', (id, name) =&gt; {
-  expect(html(`${id}/index.html`)).toMatch(new RegExp(`&lt;svg[^&gt;]*role="img"[^&gt;]*aria-label="${name}の地図"`));
+  expect(html(`${id}/index.html`)).toMatch(new RegExp(`&lt;svg[^&gt;]*role="group"[^&gt;]*aria-label="${name}の地図"`));
 });
 test('国のない大陸の地図には、国のページへのリンクがない', () =&gt; {
   expect(html('asia/index.html')).not.toContain('href="/ai-flagpedia/countries/');
@@ -324,12 +324,12 @@ test('国のない大陸の地図には、国のページへのリンクがな�
 });</pre>
 <p>（地図の中のリンクには <code>data-in-map</code> 属性を付け、タイルのリンクと区別する。<code>MapSvg.astro</code> で付ける）</p>
 <ul>
-<li>[ ] <strong>Step 2: 実行して失敗を確かめる</strong></li>
+<li>[x] <strong>Step 2: 実行して失敗を確かめる</strong></li>
 </ul>
 <p>Run: <code>npm run build &amp;&amp; npm run test:build</code></p>
 <p>Expected: FAIL</p>
 <ul>
-<li>[ ] <strong>Step 3: 大陸ページと <code>map-link.ts</code> を実装する</strong></li>
+<li>[x] <strong>Step 3: 大陸ページと <code>map-link.ts</code> を実装する</strong></li>
 </ul>
 <ul>
 <li>見出しは大陸名、その下に拡大地図（<code>aria-label="&lt;大陸名&gt;の地図"</code>）、その下に <code>--ocean-deep</code> の帯に国旗タイル（角を少し丸め、白い細いふち。<code>.is-hot</code> で <code>--hi</code> のふちと <code>--hi</code> の国名）</li>
@@ -339,16 +339,16 @@ test('国のない大陸の地図には、国のページへのリンクがな�
 <li><code>map-link.ts</code> は <code>&lt;script&gt;</code> で読み込む（Astro が束ねる）</li>
 </ul>
 <ul>
-<li>[ ] <strong>Step 4: 実行して通ることを確かめる</strong></li>
+<li>[x] <strong>Step 4: 実行して通ることを確かめる</strong></li>
 </ul>
 <p>Run: <code>npm run build &amp;&amp; npm run test:build</code></p>
 <p>Expected: PASS</p>
 <ul>
-<li>[ ] <strong>Step 5: テスト用の国で連動を確かめる</strong></li>
+<li>[x] <strong>Step 5: テスト用の国で連動を確かめる</strong></li>
 </ul>
 <p>国がまだ0件なので、作業中だけ <code>tests/unit/fixtures/ok/dk.md</code> を <code>src/content/countries/dk.md</code> に、<code>tests/unit/fixtures/public/flags/dk.svg</code> を <code>public/flags/dk.svg</code> に写してビルドし、Browser ペインで <code>/ai-flagpedia/europe/</code> を開く。タイルに乗せる・Tab でフォーカスするとデンマークが光る、地図のデンマークに乗せるとタイルが光る、地図のデンマークを押すと国のページへ移る、を確かめ、幅 375 のスクリーンショットも撮る。<strong>確かめたら2つのファイルを消し、<code>git status</code> に残っていないことを確かめる</strong>（本文は Task 5 の北欧の計画で、出典を読んで書くため）。</p>
 <ul>
-<li>[ ] <strong>Step 6: コミット</strong></li>
+<li>[x] <strong>Step 6: コミット</strong></li>
 </ul>
 <pre>git add src tests/build
 git commit -m "画面: 大陸ページの拡大地図と、国旗タイルとの連動"</pre>
@@ -363,7 +363,7 @@ git commit -m "画面: 大陸ページの拡大地図と、国旗タイルとの
 <li>Consumes: <code>MapSvg</code>（<code>linkTo="none"</code>）、<code>buildMap({kind:'continent', continent}, {written, highlight: code})</code></li>
 </ul>
 <ul>
-<li>[ ] <strong>Step 1: 失敗するビルド後テストを足す</strong>（<code>describe.skipIf(countryCodes.length === 0)</code> の中）</li>
+<li>[x] <strong>Step 1: 失敗するビルド後テストを足す</strong>（<code>describe.skipIf(countryCodes.length === 0)</code> の中）</li>
 </ul>
 <pre>test('国のページに、その国を光らせた位置の地図がある', () =&gt; {
   for (const code of countryCodes) {
@@ -374,12 +374,12 @@ git commit -m "画面: 大陸ページの拡大地図と、国旗タイルとの
 });</pre>
 <p>（<code>MapSvg.astro</code> で <code>highlighted</code> の形と目印に <code>data-highlighted</code> を付ける）</p>
 <ul>
-<li>[ ] <strong>Step 2: 実行して失敗を確かめる</strong></li>
+<li>[x] <strong>Step 2: 実行して失敗を確かめる</strong></li>
 </ul>
 <p>国が0件だとこのテストはスキップされる。Task 4 Step 5 と同じ手順でテスト用のデンマークを一時的に置いて <code>npm run build &amp;&amp; npm run test:build</code> を実行する。</p>
 <p>Expected: FAIL</p>
 <ul>
-<li>[ ] <strong>Step 3: 国のページを実装する</strong></li>
+<li>[x] <strong>Step 3: 国のページを実装する</strong></li>
 </ul>
 <ul>
 <li>上段: 大きな国旗（白い細いふち）、位置の地図（<code>aria-label="&lt;国名&gt;の場所"</code>、その国を <code>--hi</code>、大陸の地図をそのまま小さく）、国名（丸ゴシック 900）と「採用: …」</li>
@@ -388,12 +388,12 @@ git commit -m "画面: 大陸ページの拡大地図と、国旗タイルとの
 <li>幅 375 では上段を縦に積む</li>
 </ul>
 <ul>
-<li>[ ] <strong>Step 4: 実行して通ることを確かめ、見た目を確かめる</strong></li>
+<li>[x] <strong>Step 4: 実行して通ることを確かめ、見た目を確かめる</strong></li>
 </ul>
 <p>Run: <code>npm run build &amp;&amp; npm run test:build</code></p>
 <p>Expected: PASS。Browser ペインで幅 1280 と 375 のスクリーンショットを撮る。<strong>確かめたらテスト用のファイルを消し、<code>git status</code> に残っていないことを確かめる。</strong></p>
 <ul>
-<li>[ ] <strong>Step 5: コミット</strong></li>
+<li>[x] <strong>Step 5: コミット</strong></li>
 </ul>
 <pre>git add src tests/build
 git commit -m "画面: 国のページの位置の地図と本文の面"</pre>
@@ -404,19 +404,19 @@ git commit -m "画面: 国のページの位置の地図と本文の面"</pre>
 <li>Modify: <code>tests/build/pages.test.ts</code></li>
 </ul>
 <ul>
-<li>[ ] <strong>Step 1: ページの重さのテストを足す</strong></li>
+<li>[x] <strong>Step 1: ページの重さのテストを足す</strong></li>
 </ul>
 <pre>test('すべての HTML が 150KB 以下', () =&gt; {
   const heavy = htmlFiles().filter((f) =&gt; statSync(f).size &gt; 150 * 1024);
   expect(heavy).toEqual([]);
 });</pre>
 <ul>
-<li>[ ] <strong>Step 2: 全体のチェックを通す</strong></li>
+<li>[x] <strong>Step 2: 全体のチェックを通す</strong></li>
 </ul>
 <p>Run: <code>python3 scripts/check.py</code></p>
 <p>Expected: 終了コード 0（lint・型検査・単体テスト・ビルド・ビルド後テスト）。<code>python3 scripts/check.py --quick</code> が 60 秒以内に終わることも確かめる</p>
 <ul>
-<li>[ ] <strong>Step 3: キーボードと動きの確認</strong></li>
+<li>[x] <strong>Step 3: キーボードと動きの確認</strong></li>
 </ul>
 <p>Browser ペインで、トップ→大陸→国を Tab と Enter だけで移れること、フォーカスがどこでも見えることを確かめる。<code>prefers-reduced-motion</code> を有効にして動きが止まることを確かめる。</p>
 <ul>
@@ -424,7 +424,7 @@ git commit -m "画面: 国のページの位置の地図と本文の面"</pre>
 </ul>
 <p>トップ・ヨーロッパ（準備中の状態）・アジアの、幅 1280 と 375 のスクリーンショットを送り、感想を聞く。直したい点が出たら直してから次へ。</p>
 <ul>
-<li>[ ] <strong>Step 5: コミットと PR</strong></li>
+<li>[x] <strong>Step 5: コミットと PR</strong></li>
 </ul>
 <pre>git add tests/build docs/superpowers/plans/2026-12-06-flagpedia-map.md
 git commit -m "検査: ページの重さ。地図の作り直しの計画を完了"</pre>

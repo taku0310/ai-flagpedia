@@ -422,7 +422,7 @@ Browser ペインで、トップ→大陸→国を Tab と Enter だけで移れ
 
 トップ・ヨーロッパ（準備中の状態）・アジアの、幅 1280 と 375 のスクリーンショットを送り、感想を聞く。直したい点が出たら直してから次へ。
 
-- [ ] **Step 5: コミットと PR**
+- [x] **Step 5: コミットと PR**
 
 ```bash
 git add tests/build docs/superpowers/plans/2026-12-06-flagpedia-map.md
