@@ -18,10 +18,34 @@ def test_validate_configs_detects_broken_json(tmp_path):
     assert _run("validate_configs.py", tmp_path).returncode == 0
 
 
+def test_validate_configs_ignores_worktrees(tmp_path):
+    wt = tmp_path / ".claude" / "worktrees" / "w" / "node_modules"
+    wt.mkdir(parents=True)
+    (wt / "x.json").write_text("{")
+    (wt / "y.yml").write_text("key: [unsupported\n")
+    assert _run("validate_configs.py", tmp_path).returncode == 0
+
+
 def test_validate_configs_detects_broken_yaml(tmp_path):
     (tmp_path / "config").mkdir()
     (tmp_path / "config" / "a.yaml").write_text("key: [unsupported\n")
     assert _run("validate_configs.py", tmp_path).returncode == 1
+
+
+def test_validate_configs_ignores_worktrees_and_node_modules(tmp_path):
+    # 作業用フォルダ（.claude/worktrees/）と node_modules の中身は検査の対象外
+    pkg = tmp_path / ".claude" / "worktrees" / "x" / "node_modules" / "a"
+    pkg.mkdir(parents=True)
+    (pkg / ".eslintrc.yml").write_text("rules: [2, unix]\n")
+    (pkg / "package.json").write_text("{")
+    wt_claude = tmp_path / ".claude" / "worktrees" / "x" / ".claude"
+    wt_claude.mkdir(parents=True)
+    (wt_claude / "settings.json").write_text("{")
+    nm = tmp_path / ".claude" / "node_modules" / "b"
+    nm.mkdir(parents=True)
+    (nm / "c.yaml").write_text("key: [unsupported\n")
+    r = _run("validate_configs.py", tmp_path)
+    assert r.returncode == 0, r.stdout
 
 
 def _doc_type(root, name, body):

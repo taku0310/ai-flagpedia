@@ -1,7 +1,10 @@
 ---
 import { getCollection, render } from 'astro:content';
+import MapSvg from '../../components/MapSvg.astro';
 import Base from '../../layouts/Base.astro';
 import { CONTINENTS } from '../../lib/continents';
+import { writtenMap } from '../../lib/countries';
+import { buildMap } from '../../lib/map/build';
 import { withBase } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -12,28 +15,118 @@ export async function getStaticPaths() {
 const { country } = Astro.props;
 const { Content } = await render(country);
 const continent = CONTINENTS.find((c) => c.id === country.data.continent)!;
+const model = buildMap(
+  { kind: 'continent', continent: continent.id },
+  { written: await writtenMap(), highlight: country.data.code },
+);
 ---
 <Base title={country.data.name}>
-  <h1>{country.data.name}</h1>
-  <figure>
-    <img src={withBase(country.data.flag)} alt={`${country.data.name}の国旗`} width="480" height="320" />
-    <figcaption>採用: {country.data.adopted}</figcaption>
-  </figure>
-  <Content />
-  <h2>出典</h2>
-  <ul>
-    {country.data.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}
-  </ul>
+  <div class="title">
+    <h1>{country.data.name}</h1>
+    <p class="adopted">採用: {country.data.adopted}</p>
+  </div>
+
+  <section class="top">
+    <img
+      class="flag"
+      src={withBase(country.data.flag)}
+      alt={`${country.data.name}の国旗`}
+      width="480"
+      height="320"
+    />
+    <MapSvg model={model} label={`${country.data.name}の場所`} linkTo="none" class="locator" />
+  </section>
+
+  <article class="paper">
+    <Content />
+    <h2>出典</h2>
+    <ul class="sources">
+      {country.data.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}
+    </ul>
+  </article>
+
   <p><a href={withBase(`/${continent.id}/`)}>← {continent.name}に戻る</a></p>
 </Base>
 
 <style>
-  figure {
-    margin: 1rem 0;
+  .title h1 {
+    margin: 1rem 0 0;
+    font-weight: 900;
   }
-  figure img {
-    width: 100%;
+  .adopted {
+    margin: 0.25rem 0 0;
+  }
+  .top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-items: start;
+    justify-items: start;
+    justify-content: start;
+    margin: 1rem 0 1.5rem;
+  }
+  /* 枠は実際の国旗に沿わせる（比率が違う旗でも余白を出さない） */
+  .flag {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 16rem;
+    border: 2px solid rgb(255 255 255 / 0.85);
+    border-radius: 0.375rem;
+  }
+  .top :global(.locator) {
+    max-height: 18rem;
     max-width: 30rem;
-    border: 1px solid #8884;
+  }
+  /* 広い画面では旗と位置の地図を横に並べる */
+  @media (min-width: 900px) {
+    .top {
+      /* 旗の列は定めた幅にする（auto だと max-width:100% が循環して 0 に潰れる） */
+      grid-template-columns: minmax(12rem, 24rem) minmax(0, 30rem);
+      gap: 2rem;
+      align-items: center;
+    }
+  }
+
+  /* 本文は紙の面。文字は墨色、行は40字前後 */
+  .paper {
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 0.75rem;
+    padding: 1.5rem 1.25rem;
+    margin: 0 0 1.5rem;
+    max-width: 44em;
+  }
+  .paper > :global(*) {
+    max-width: 40em;
+  }
+  .paper :global(h2) {
+    font-weight: 900;
+    margin: 1.75rem 0 0.5rem;
+    color: var(--ink);
+  }
+  .paper > :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .paper :global(p),
+  .paper :global(li) {
+    font-weight: 500;
+    line-height: 1.9;
+  }
+  .paper :global(a) {
+    color: var(--ocean-deep);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .paper :global(a:hover) {
+    text-decoration-thickness: 2px;
+  }
+  .paper :global(a:focus-visible) {
+    outline: 3px solid var(--ocean);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .sources {
+    padding-left: 1.25rem;
   }
 </style>

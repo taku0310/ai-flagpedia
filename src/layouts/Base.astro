@@ -1,4 +1,5 @@
 ---
+import '../styles/tokens.css';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -12,6 +13,12 @@ const pageTitle = title === 'ai-flagpedia' ? title : `${title} | ai-flagpedia`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;900&display=swap"
+    />
   </head>
   <body>
     <header><a href={withBase('/')}>ai-flagpedia</a></header>
@@ -21,20 +28,43 @@ const pageTitle = title === 'ai-flagpedia' ? title : `${title} | ai-flagpedia`;
 
 <style is:global>
   :root {
-    color-scheme: light dark;
-    font-family: system-ui, -apple-system, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+    font-family: var(--font);
+    font-weight: 500;
     line-height: 1.8;
   }
   body {
     margin: 0 auto;
-    max-width: 48rem;
+    max-width: 72rem;
     padding: 1rem;
     overflow-wrap: anywhere;
+    background: var(--ocean);
+    color: #fff;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 900;
+    line-height: 1.4;
+    /* スマホの幅で「く？」だけが次の行に残らないように */
+    text-wrap: balance;
+  }
+  /* 段落の最後の1〜2文字だけが次の行に落ちないように */
+  p {
+    text-wrap: pretty;
+  }
+  /* 短い1文は文節で折り返す（本文の長い段落は詰めて組むため対象外） */
+  p.lede,
+  p.empty {
+    word-break: auto-phrase;
+  }
+  a {
+    color: var(--hi);
   }
   header a {
-    font-weight: 700;
+    font-weight: 900;
+    font-size: 1.25rem;
     text-decoration: none;
-    color: inherit;
+    color: #fff;
   }
   img {
     max-width: 100%;

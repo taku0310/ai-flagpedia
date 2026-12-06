@@ -1,0 +1,236 @@
+---
+import { CONTINENTS } from '../lib/continents';
+import type { MapModel, MapShape } from '../lib/map/build';
+import { worldLabelPoints } from '../lib/map/labels';
+import { withBase } from '../lib/url';
+
+/**
+ * 地図を SVG で描く。
+ * - linkTo 'continent': 同じ大陸の形を1つのリンクにまとめる（トップの世界地図）
+ * - linkTo 'country': 本文がある国（written）の形と目印だけを国のページへのリンクにする
+ * - linkTo 'none': リンクなし
+ * 地図の中の国のリンクには data-in-map を付け、国旗タイルのリンクと区別する。
+ * 同じコードの形が複数あることがある（オーストラリアなど）ので、リンクはコードごとに1つにまとめる。
+ */
+interface Props {
+  model: MapModel;
+  label: string;
+  linkTo: 'continent' | 'country' | 'none';
+  class?: string;
+}
+const { model, label, linkTo, class: className } = Astro.props;
+
+const fillClass = (s: MapShape | { state: MapShape['state']; continent?: MapShape['continent'] }) =>
+  s.state === 'inert' || !s.continent ? 'inert' : `c-${s.continent}`;
+
+// トップ用: 大陸ごとに形をまとめる
+const labels = linkTo === 'continent' ? worldLabelPoints() : null;
+const byContinent = CONTINENTS.map((c) => ({
+  ...c,
+  shapes: model.shapes.filter((s) => s.state !== 'inert' && s.continent === c.id),
+}));
+const inertShapes = model.shapes.filter((s) => s.state === 'inert' || !s.continent);
+
+// 大陸・国の地図用: 形の並び順を保ったまま、本文がある国はコードごとに1つのリンクにまとめる
+type Item = { link: { code: string; name: string } | null; shapes: MapShape[] };
+const items: Item[] = [];
+const linkItems = new Map<string, Item>();
+for (const s of model.shapes) {
+  if (linkTo === 'country' && s.state === 'written' && s.code) {
+    const found = linkItems.get(s.code);
+    if (found) {
+      found.shapes.push(s);
+      continue;
+    }
+    const item = { link: { code: s.code, name: s.name }, shapes: [s] };
+    linkItems.set(s.code, item);
+    items.push(item);
+  } else {
+    items.push({ link: null, shapes: [s] });
+  }
+}
+/** 目印がある国は、目印だけをリンクにする（形まで押せるとタブ停止と読み上げが二重になる） */
+const markerCodes = new Set(model.markers.map((m) => m.code));
+const countryHref = (code: string) => withBase(`/countries/${code.toLowerCase()}/`);
+---
+<svg
+  role={linkTo === 'none' ? 'img' : 'group'}
+  aria-label={label}
+  viewBox={`0 0 ${model.width} ${model.height}`}
+  preserveAspectRatio="xMidYMid meet"
+  class:list={['map-svg', `map-${linkTo}`, className]}
+>
+  <path class="graticule" d={model.graticule} />
+  {linkTo === 'continent' ? (
+    <>
+      <g class="inert">
+        {inertShapes.map((s) => (
+          <path d={s.d} data-code={s.code ?? undefined} data-state={s.state}><title>{s.name}</title></path>
+        ))}
+      </g>
+      {byContinent.map((c) => (
+        <a href={withBase(`/${c.id}/`)} aria-label={c.name} class={`continent c-${c.id}`}>
+          <g>
+            {c.shapes.map((s) => (
+              <path d={s.d} data-code={s.code ?? undefined} data-state={s.state}><title>{s.name}</title></path>
+            ))}
+          </g>
+          {labels && (
+            <text x={labels[c.id][0]} y={labels[c.id][1]} class="continent-name" aria-hidden="true">{c.name}</text>
+          )}
+        </a>
+      ))}
+    </>
+  ) : (
+    <>
+      {items.map((item) =>
+        item.link && !markerCodes.has(item.link.code) ? (
+          <a href={countryHref(item.link.code)} data-in-map aria-label={item.link.name} class="country">
+            {item.shapes.map((s) => (
+              <path d={s.d} data-code={s.code ?? undefined} data-state={s.state} data-highlighted={s.highlighted ? '' : undefined} class={fillClass(s)}><title>{s.name}</title></path>
+            ))}
+          </a>
+        ) : (
+          item.shapes.map((s) => (
+            <path d={s.d} data-code={s.code ?? undefined} data-state={s.state} data-highlighted={s.highlighted ? '' : undefined} class={fillClass(s)}><title>{s.name}</title></path>
+          ))
+        ),
+      )}
+      {model.ring && (
+        <circle cx={model.ring.x} cy={model.ring.y} r={model.ring.r} class="locator-ring" aria-hidden="true" />
+      )}
+      {model.markers.map((m) => {
+        const continent = model.shapes.find((s) => s.code === m.code)?.continent ?? null;
+        const dot = (
+          <circle cx={m.x} cy={m.y} r="6" data-code={m.code} data-state={m.state} data-highlighted={m.highlighted ? '' : undefined} class:list={['marker', fillClass({ state: m.state, continent })]}>
+            <title>{m.name}</title>
+          </circle>
+        );
+        return linkTo === 'country' && m.state === 'written' ? (
+          <a href={countryHref(m.code)} data-in-map aria-label={m.name} class="country">{dot}</a>
+        ) : (
+          dot
+        );
+      })}
+    </>
+  )}
+</svg>
+
+<style is:global>
+  .map-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* 縦長の大陸（南アメリカなど）でページが伸びすぎないように */
+    max-height: 75vh;
+  }
+  .map-svg .graticule {
+    fill: none;
+    stroke: var(--grid);
+    stroke-width: 1;
+  }
+  .map-svg path:not(.graticule),
+  .map-svg .marker {
+    stroke: var(--ocean);
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+  }
+  .map-svg .marker {
+    stroke-width: 1.5;
+  }
+  .map-svg .inert {
+    fill: var(--inert);
+  }
+  .map-svg .c-asia { --fill: var(--c-asia); }
+  .map-svg .c-europe { --fill: var(--c-europe); }
+  .map-svg .c-africa { --fill: var(--c-africa); }
+  .map-svg .c-north-america { --fill: var(--c-north-america); }
+  .map-svg .c-south-america { --fill: var(--c-south-america); }
+  .map-svg .c-oceania { --fill: var(--c-oceania); }
+  .map-svg [data-state='continent'],
+  .map-svg [data-state='written'] {
+    fill: var(--fill);
+  }
+  /* 本文がまだの国: 大陸の色を海の色に少し寄せる（掛け地図の色は残し、本文がある国とは見分けられる程度） */
+  .map-svg [data-state='pending'] {
+    fill: color-mix(in srgb, var(--fill) 70%, var(--ocean));
+  }
+
+  .map-svg a {
+    cursor: pointer;
+    outline: none;
+  }
+  .map-svg a > g,
+  .map-svg a.country > * {
+    transition: filter 0.15s ease;
+  }
+  .map-svg a:hover > g,
+  .map-svg a:focus-visible > g,
+  .map-svg a.country:hover > *,
+  .map-svg a.country:focus-visible > * {
+    filter: brightness(1.12);
+  }
+  /* フォーカスは光らせる色の輪郭 */
+  .map-svg a:focus-visible path,
+  .map-svg a:focus-visible circle {
+    stroke: var(--hi);
+    stroke-width: 2;
+  }
+
+  /* 大陸名: ふだんは隠し、乗せたとき・フォーカスしたときだけ出す */
+  .map-svg .continent-name {
+    font-family: var(--font);
+    font-weight: 900;
+    font-size: 30px;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    fill: #fff;
+    stroke: var(--ocean-deep);
+    stroke-width: 5px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  .map-svg a:hover .continent-name,
+  .map-svg a:focus-visible .continent-name {
+    opacity: 1;
+  }
+
+  /* 国のページで、その国を光らせる */
+  .map-svg [data-highlighted] {
+    fill: var(--hi);
+  }
+
+  /* 小さな国を囲む輪（位置の地図）。中の国が見えるよう塗らない */
+  .map-svg .locator-ring {
+    fill: none;
+    stroke: var(--hi);
+    stroke-width: 6;
+    pointer-events: none;
+  }
+
+  /* タイルと連動して光らせる（src/scripts/map-link.ts が .is-hot を付ける） */
+  .map-svg .is-hot:not([data-state='inert']) {
+    fill: var(--hi);
+  }
+  .map-svg .marker,
+  .map-svg a.country > .marker {
+    transition: r 0.15s ease, fill 0.15s ease, filter 0.15s ease;
+  }
+  .map-svg .marker.is-hot {
+    r: 9px;
+    stroke: var(--ocean-deep);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .map-svg a > g,
+    .map-svg a.country > *,
+    .map-svg .continent-name,
+    .map-svg .marker,
+    .map-svg a.country > .marker {
+      transition: none;
+    }
+  }
+</style>

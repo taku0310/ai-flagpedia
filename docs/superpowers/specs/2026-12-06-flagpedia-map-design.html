@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai-flagpedia 見た目の作り直し（世界地図）設計書</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --ocean:#1F5F75; --deep:#174A5C; --paper:#F5F7F8; --ink:#1C2B33; --hi:#FFE66D; }
+  body { margin:0; background:var(--ocean); color:var(--ink);
+         font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif; font-weight:500; line-height:1.85; }
+  main { max-width:46rem; margin:2.5rem auto; background:var(--paper); padding:2.5rem 2.75rem;
+          border-radius:14px; box-shadow:0 0 0 6px var(--deep); }
+  h1 { font-weight:900; font-size:1.9rem; line-height:1.35; margin:0 0 1rem; color:var(--deep); }
+  h2 { font-weight:900; font-size:1.35rem; margin:2.5rem 0 .75rem; padding-bottom:.25rem;
+        border-bottom:3px solid var(--hi); color:var(--deep); }
+  h3 { font-weight:700; font-size:1.1rem; margin:1.75rem 0 .5rem; color:var(--deep); }
+  ul, ol { padding-left:1.25rem; }
+  hr { border:0; border-top:3px dotted #c9d3d8; margin:2.5rem 0; }
+  blockquote { margin:1rem 0; padding:.5rem 1rem; border-left:4px solid var(--hi); background:#e9eef1; font-size:.9rem; } li.sub { margin-left:1.5rem; }
+  table { border-collapse:collapse; width:100%; margin:1rem 0; font-size:.92rem; }
+  th, td { border:1px solid #c9d3d8; padding:.45rem .6rem; text-align:left; vertical-align:top; }
+  th { background:var(--deep); color:#fff; }
+  pre { background:var(--deep); color:#E9F1F4; padding:1rem; border-radius:8px; overflow-x:auto;
+         font-size:.82rem; line-height:1.5; font-family:'Osaka-Mono','Menlo',monospace; }
+  code { background:#e3eaee; padding:.05rem .3rem; border-radius:4px; font-size:.9em; }
+  a { color:var(--ocean); }
+  strong { background:linear-gradient(transparent 60%, var(--hi) 60%); }
+  @media (max-width:40rem) { main { margin:0; border-radius:0; padding:1.5rem 1.1rem; box-shadow:none; } }
+</style></head>
+<body><main>
+<h1>ai-flagpedia 見た目の作り直し（世界地図）設計書</h1>
+<ul>
+<li>日付: 2026-12-06</li>
+<li>状態: ユーザー確認待ち（作り方の案 A・見た目の案 A・係争地は標準版は、ユーザー決定済み、2026-12-06）</li>
+<li>元の設計書: <a href="2026-11-30-flagpedia-design.html">2026-11-30-flagpedia-design.md</a>（ページ構成・データ・検査はそちらのまま）</li>
+</ul>
+<h2>目的（なぜ作るか）</h2>
+<p>今のサイトは文字のリンクと枠だけで、眺めて楽しくない（ユーザーの言葉で「とてもダサい」）。<strong>使うのは今も自分1人で、自分が眺めて楽しめるようにしたい</strong>（ユーザー決定。子ども向けにするという意味ではない）。</p>
+<p>あわせて、<strong>国を選ぶときに、その国が地図のどこにあるかがわかる</strong>ようにする（ユーザーの要望）。</p>
+<h2>ゴール</h2>
+<ul>
+<li>トップに世界地図を大きく置き、大陸を押すとその大陸のページへ移れる</li>
+<li>大陸ページに、その大陸を拡大した地図と国旗のタイルを並べる。タイルにマウスを乗せる（またはキーボードで選ぶ）と、地図上のその国が光る。地図の国を押すとその国のページへ移る</li>
+<li>国のページに、その国の場所を示す小さな地図を置く</li>
+<li>大陸ページと国のページの地図では、本文を書き終えた国を大陸の色、まだの国をくすんだ色で塗る。国を増やすほど地図が埋まっていく（設計者の判断）</li>
+<li>トップの世界地図は、本文の有無にかかわらず6大陸をパステルで塗り分ける。国がまだ少なくても、トップは明るく楽しい見た目にするため（設計者の判断）</li>
+<li>見た目は案 A「教室の掛け地図」（ユーザー決定。下の「見た目」）</li>
+</ul>
+<h2>ゴールにしないこと</h2>
+<ul>
+<li>本文の書き方を変えること（大人向けのまま。ユーザー決定）</li>
+<li>地図のズーム・ドラッグなどの操作（地図アプリにはしない）</li>
+<li>クイズ、進捗記録（元の設計書のとおり）</li>
+<li>地図を1枚のアプリにして、ページ遷移をなくすこと（案 C。不採用）</li>
+</ul>
+<h2>失敗とみなすこと（動いていても）</h2>
+<ul>
+<li>地図がないと国を選べない（スマホのタップやキーボードで選べない）。→ 地図の下に大陸のボタン、国旗のタイルを必ず並べ、地図はそれを補うものにする</li>
+<li>小さな国（モナコ、バチカン、カリブ海や太平洋の島国など）が地図上で見えず、場所がわからない。→ 小さな国には丸い目印を重ねる</li>
+<li>ページが重くなり、スマホで開くのが遅い。→ 地図は事前に SVG に変換し、ページに要る地域だけを載せる</li>
+<li>国を書いたのに、地図上で光らない（国のコードと地図のデータが食い違う）。→ 検査で落とす</li>
+</ul>
+<h2>制約</h2>
+<ul>
+<li>元の設計書の制約をすべて引き継ぐ（静的サイト、GitHub Pages、<code>base</code> は <code>/ai-flagpedia</code>、日本語、<code>scripts/check.py</code> の QUICK / FULL を通す）</li>
+<li>リンクと画像のパスは必ず <code>base</code> を通す（CLAUDE.md）</li>
+<li>地図データのダウンロードは、ファイル名・取得元・大きさを示してユーザーの許可を取ってから行う。取得元とライセンスは <code>public/flags/SOURCES.md</code> と同じように記録する（設計者の判断: <code>src/data/map/SOURCES.md</code>）</li>
+</ul>
+<h2>作り方の案（検討した案と採用）</h2>
+<table><thead><tr><th>案</th><th>中身</th><th>採否</th></tr></thead><tbody><tr><td><strong>A. 地図から入って大陸ごとに拡大する</strong></td><td>トップは世界地図、大陸ページは拡大地図＋国旗タイル、国のページは小さな位置の地図</td><td><strong>採用</strong>（ユーザー決定）。「地図で場所を見ながら選ぶ」に応えつつ、今のページ構成・URL・テストをそのまま活かせる</td></tr><tr><td>B. 今の構成のまま地図を添える</td><td>トップだけ世界地図、タイルごとに小さな位置の地図</td><td>不採用。手間は少ないが、地図を眺めて選ぶ楽しさが弱い</td></tr><tr><td>C. 地図1枚のアプリ</td><td>全画面の地図で国を押すと横から本文が出る</td><td>不採用。ページと URL・テストの作り直しになり、スマホで本文を読みにくい</td></tr></tbody></table>
+<p>見た目の案は3つ見本を作って比べた（A: 教室の掛け地図、B: シール帳、C: 2色刷りのポスター）。<strong>A を採用</strong>（ユーザー決定）。</p>
+<h2>作り方（決まったこと）</h2>
+<h3>地図データ（設計者の判断）</h3>
+<ul>
+<li>取得元: Natural Earth の国境データ（Admin 0 – Countries、1:50m。パブリックドメイン）。1:110m は小さな島国が抜けるため使わない</li>
+<li>取り込み方: ダウンロードしたデータを、<strong>一度だけ</strong>スクリプトで国ごとの SVG パスに変換し、変換後のデータをリポジトリに入れる。ビルドのたびや、ページを開くたびには取りに行かない。変換スクリプトもリポジトリに入れ、作り直せるようにする</li>
+<li>係争地の国境: Natural Earth の<strong>標準版</strong>（実際に治めている状態で描いたもの）を使う。北方領土はロシア、竹島は韓国の色になる。国ごとの立場で描き直した版（日本の立場の版など）は使わない（ユーザー決定。旗の背景を知るうえで「今どうなっているか」が見えるほうが役に立つため）</li>
+<li>国のコード: ISO 3166-1 alpha-2 で国の Markdown と結ぶ。Natural Earth はフランス・ノルウェーなどで <code>ISO_A2</code> が <code>-99</code> になるため、<code>ISO_A2_EH</code> を使う</li>
+<li>大陸の分け方: 元の設計書のとおり UN M49。Natural Earth の <code>REGION_UN</code> と <code>SUBREGION</code> から6大陸に振り分ける（Americas は South America とそれ以外（北アメリカ・中米・カリブ）に分ける）。国の Markdown の <code>continent</code> と地図データの大陸が食い違ったら検査で落とす</li>
+<li>対象: 国連加盟国 193 か国が地図にそろっていること。加盟国でない地域（台湾など）や南極は、地図の形としては描いてよいが、押せない・色を付けない</li>
+<li>海外の領土: Natural Earth の Admin 0 の区切りのまま扱う。フランスの海外県（仏領ギアナ、レユニオンなど）はフランスの形に含まれるので、フランスと一緒に光る。グリーンランド、プエルトリコなど別の形になっている地域は、加盟国でない地域として扱い、押せない・色を付けない（設計者の判断）</li>
+<li>小さな国: 地図上の面積がしきい値より小さい国には、重心に丸い目印を重ねる（押せる・光る対象は目印）</li>
+</ul>
+<h3>画面</h3>
+<p><strong>トップ</strong></p>
+<p>世界地図は国ごとの形で描くが、塗りと反応は大陸単位（同じ大陸の国をまとめて明るくする）。</p>
+<pre>┌────────────────────────────────────────┐
+│ ai-flagpedia                             │
+│ どの大陸の旗を見にいく？                   │
+│ ┌────────────────────────────────────┐ │
+│ │  世界地図（深い青の海・パステルの大陸） │ │
+│ │  大陸に乗せる → 明るくなり名前が出る     │ │
+│ │  大陸を押す   → 大陸ページへ            │ │
+│ └────────────────────────────────────┘ │
+│ [アジア][ヨーロッパ][アフリカ]…（6つ）     │
+└────────────────────────────────────────┘</pre>
+<p><strong>大陸ページ</strong></p>
+<pre>┌ ヨーロッパ ──────────────────────────────┐
+│ ┌──────────────────────────────────┐ │
+│ │ ヨーロッパを拡大した地図                │ │
+│ │ 本文がある国: 大陸の色 / まだ: くすんだ色 │ │
+│ │ 本文がある国を押す → 国のページへ        │ │
+│ └──────────────────────────────────┘ │
+│ [国旗][国旗][国旗]… タイル（五十音順）       │
+│ タイルに乗せる/フォーカス → 地図の国が光る   │
+│ 地図の国に乗せる → そのタイルも光る          │
+│ ← 世界地図に戻る                           │
+└──────────────────────────────────────┘</pre>
+<p>国が1つもない大陸は、地図（全部くすんだ色）と「準備中です」を出す。</p>
+<p><strong>国のページ</strong></p>
+<pre>┌──────────────────────────────────────┐
+│ ┌─────────────┐  ┌──────────┐          │
+│ │  大きな国旗   │  │ 小さな地図  │ デンマーク │
+│ └─────────────┘  │ その国が光る│ 採用: …   │
+│                  └──────────┘          │
+│ ┌ 本文（明るい紙の面に濃い文字） ─────────┐ │
+│ │ ## 経緯 / ## デザインの意味 / ## 政治・… │ │
+│ │ 出典                                   │ │
+│ └──────────────────────────────────────┘ │
+│ ← ヨーロッパに戻る                         │
+└──────────────────────────────────────┘</pre>
+<p>小さな地図は、その国が属する大陸を拡大したもの。小さな国は目印で示す。その国が小さな地図の上で見つけにくい大きさ（投影後の面積が 3000px² 未満。フィジーやデンマークなど）なら、黄色い輪で囲む（設計者の判断、2026-12-06。フィジーが数 px の点になり見つけにくかったため）。</p>
+<h3>見た目（案 A「教室の掛け地図」）</h3>
+<p>昔の学校の壁に貼ってあった、色分けの世界地図の雰囲気。</p>
+<table><thead><tr><th>役割</th><th>色</th></tr></thead><tbody><tr><td>海（背景）</td><td><code>#1F5F75</code></td></tr><tr><td>海の濃い面（タイルの帯など）</td><td><code>#174A5C</code></td></tr><tr><td>経線・緯線</td><td>白の 13%</td></tr><tr><td>選んだ・光らせる色</td><td><code>#FFE66D</code></td></tr><tr><td>本文の面</td><td><code>#F5F7F8</code>（文字 <code>#1C2B33</code>）</td></tr><tr><td>アジア / ヨーロッパ / アフリカ</td><td><code>#F2C14E</code> / <code>#F49FB6</code> / <code>#9BD3AE</code></td></tr><tr><td>北アメリカ / 南アメリカ / オセアニア</td><td><code>#B9A6E3</code> / <code>#F7A072</code> / <code>#8ECDE6</code></td></tr><tr><td>本文がまだの国</td><td>大陸の色を海の色に寄せてくすませたもの</td></tr></tbody></table>
+<ul>
+<li>文字: Zen Maru Gothic（見出しは 900、本文は 500）。Google Fonts から読み込む（設計者の判断）</li>
+<li>国旗のタイル: 角を少し丸め、白い細いふち。選ぶと黄色のふちと黄色の国名</li>
+<li>地図の国境: 海の色の線で区切る</li>
+<li>動き: 光らせる・明るくする程度。ページを開いたときの大げさな演出はしない。<code>prefers-reduced-motion</code> を守る</li>
+<li>OS のダークモードには追従しない（この配色で固定する。設計者の判断）</li>
+</ul>
+<h3>使いやすさ（設計者の判断）</h3>
+<ul>
+<li>地図は補助。大陸のボタンと国旗のタイルだけで、すべてのページに移れる</li>
+<li>キーボードでタイルにフォーカスしたときも、地図の国を光らせる。フォーカスの位置が見えるようにする</li>
+<li>地図の各国・各大陸には、読み上げ用の名前（日本語）を付ける</li>
+<li>スマートフォンの幅でも、地図・タイル・本文が崩れない</li>
+</ul>
+<h3>検査（<code>scripts/check.py</code> に足すもの）</h3>
+<ul>
+<li>QUICK（単体テスト）</li>
+<li class="sub">国の Markdown の <code>code</code> が、すべて地図データにある</li>
+<li class="sub">国の Markdown の <code>continent</code> と、地図データの大陸が一致する</li>
+<li class="sub">国連加盟国 193 か国が地図データにそろっている</li>
+<li>FULL（ビルド後のページの検査）</li>
+<li class="sub">トップに世界地図があり、6大陸それぞれから大陸ページへ移れる</li>
+<li class="sub">大陸ページの地図で、本文がある国だけが押せる（国のページへのリンクになっている）</li>
+<li class="sub">国のページに位置の地図がある</li>
+<li class="sub">地図のリンクにも <code>base</code> が付いている</li>
+</ul>
+<h2>実装する人に任せること</h2>
+<ul>
+<li>国が1つもない今の時点で、検査（「本文がある国だけが押せる」など）を確かめるためのテスト用の国（fixture）の作り方</li>
+</ul>
+<ul>
+<li>地図の投影法（世界地図は横長で見やすいもの、大陸の拡大は大陸ごとに切り出す範囲）。ロシアのように大きくまたがる国、日付変更線をまたぐ国（フィジーなど）の扱い</li>
+<li>SVG パスの簡略化の度合い（1ページあたりの地図データの大きさの目安は 150KB 以下）</li>
+<li>変換に使う道具（d3-geo、topojson、mapshaper など）と、それを devDependencies に入れるか、変換時だけ使うか</li>
+<li>光らせる仕組み（小さな JavaScript か CSS か）</li>
+<li>小さな国の目印を出すしきい値</li>
+<li>タイルや地図の大きさ、余白、文字の大きさの細部</li>
+</ul>
+</main></body></html>
