@@ -1,0 +1,12 @@
+ledger_id,document,section,type,statement,source_or_reason,status
+LED-001,requirements-spec,§8,OPEN_ISSUE,この要求仕様書はシステム構想（正本設計書 docs/superpowers/specs/2026-11-30-flagpedia-design.md の要約）だけをもとに書いており;正本に書かれていて要約から抜けた要求があるかを確かめていない,正本を入力資料に加えて突き合わせれば確定する,OPEN
+LED-002,requirements-spec,§8,OPEN_ISSUE,REQ-013・REQ-014 の「ビルド時の検査で落とす」がビルド全体を失敗させる意味か;その国だけを除いて公開を続ける意味か,本人に確認すれば確定する,OPEN
+LED-003,requirements-spec,§8,OPEN_ISSUE,REQ-006 の採用年について;旗を何度か改めた国でどの年を表示するか（現在の旗の採用年か最初の旗の採用年か等）,本人に確認すれば確定する,OPEN
+LED-004,requirements-spec,§8,OPEN_ISSUE,採用年が欠けた国をビルド時の検査で落とす対象にするかどうか（入力資料が検査対象に挙げるのは出典と3項目だけ）,本人に確認すれば確定する,OPEN
+LED-005,requirements-spec,§8,OPEN_ISSUE,掲載する国の範囲（どの国の一覧を基準にするか）と;大陸の境界にある国（複数の大陸にまたがる国・中米・カリブ海の国等）をどの大陸に入れるかの基準,本人に確認すれば確定する,OPEN
+LED-006,requirements-spec,§8,OPEN_ISSUE,REQ-002 の五十音順に使う国名の表記（通称か正式名か;どの表記の基準に従うか）,本人に確認すれば確定する,OPEN
+LED-007,requirements-spec,§8,OPEN_ISSUE,REQ-005 の「大きく表示」の具体的な大きさ（画面幅に対する割合等）,本人に確認すれば確定する,OPEN
+LED-008,requirements-spec,§8,OPEN_ISSUE,スマートフォン以外の非機能要求（対応ブラウザの範囲・表示速度・アクセシビリティ等）を置くかどうか,本人に確認すれば確定する,OPEN
+LED-009,requirements-spec,§8,OPEN_ISSUE,成功条件（何が満たされたらこのシステムは成功か）が入力資料にない,本人に確認すれば確定する,OPEN
+LED-010,requirements-spec,§8,OPEN_ISSUE,REQ-018 の「出典の文章を書き写さない」に当たるかどうかの判定基準（照合するAIと本人が同じ基準で判断できるもの）,本人に確認すれば確定する,OPEN
+LED-011,requirements-spec,§7,ASSUMPTION,成功条件が決まるまではREQ-001〜REQ-022がすべて満たされていることを成功条件とみなす,入力資料に成功条件がなく;要求仕様書の完了を判定する基準が要るため,OPEN
