@@ -149,5 +149,5 @@ test('大陸ページの国が五十音順', ...);                       // Intl
 - [x] **Step 1:** `status.yaml` をこのプロジェクトの目的とリスクの下書きに書き換え、ユーザーに確認してもらう（書き込む内容はユーザーが決める）。下書きの目的: G1「北欧5か国のページで、国旗の背景を読んで学べる」。リスク: 本文の誤り（影響 高）、出典のリンク切れ（影響 中）。
 - [x] **Step 2:** `docs/system-concept.md` に設計書の要約（目的・利用者・主な機能・ゴールにしないこと）を半ページで書く。`config/projects/flagpedia.yaml` を `config/projects/example.yaml` から作る（`inputs.phase1: [docs/system-concept.md]`、`documents:` に `requirements-spec.md: requirements_spec`）。
 - [x] **Step 3:** `/run-cycle requirements_spec flagpedia` を回し、BLOCKED か COMPLETED まで進める。記録すること: 止まった状態、hook に止められたコマンドと理由、スクリプトのエラー、手順書と実際の動きの食い違い。
-- [ ] **Step 4:** 記録を ai-team の「ai-team 個人開発ベース：実績と課題」に追記し、R1（ai-team の `docs/status/status.yaml`）の状態の更新をユーザーに提案する。ベースの不具合の修正はこの計画に含めない。
+- [x] **Step 4:** 記録を `docs/run-cycle-check-2026-12-06.md` に残す（ai-team には書かない。2026-12-06 ユーザー決定）。ベースの不具合の修正はこの計画に含めない。
 - [ ] **Step 5:** push して PR を作り、CI 合格後にユーザーにマージを頼む。
