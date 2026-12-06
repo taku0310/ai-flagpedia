@@ -10,7 +10,7 @@ const model = buildMap({ kind: 'world' }, { written: await writtenMap() });
 ---
 <Base title="ai-flagpedia">
   <h1>どの大陸の旗を見にいく？</h1>
-  <p>地図の大陸を押すと、その大陸の国旗が並びます</p>
+  <p class="lede">地図の大陸を押すと、その大陸の国旗が並びます</p>
   <MapSvg model={model} label="世界地図" linkTo="continent" />
   <ul class="continents">
     {CONTINENTS.map((c) => <li><a href={withBase(`/${c.id}/`)} class={`c-${c.id}`}>{c.name}</a></li>)}

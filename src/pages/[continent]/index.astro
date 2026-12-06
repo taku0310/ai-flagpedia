@@ -20,7 +20,7 @@ const model = buildMap({ kind: 'continent', continent: id }, { written: await wr
     <MapSvg model={model} label={`${name}の地図`} linkTo="country" />
     <section class="band" aria-label={`${name}の国旗`}>
       {countries.length === 0 ? (
-        <p>準備中です。この大陸の国旗はまだありません。</p>
+        <p class="empty">準備中です。この大陸の国旗はまだありません。</p>
       ) : (
         <ul class="tiles">
           {countries.map((c) => (

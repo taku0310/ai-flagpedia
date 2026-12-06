@@ -48,6 +48,15 @@ const pageTitle = title === 'ai-flagpedia' ? title : `${title} | ai-flagpedia`;
     /* スマホの幅で「く？」だけが次の行に残らないように */
     text-wrap: balance;
   }
+  /* 段落の最後の1〜2文字だけが次の行に落ちないように */
+  p {
+    text-wrap: pretty;
+  }
+  /* 短い1文は文節で折り返す（本文の長い段落は詰めて組むため対象外） */
+  p.lede,
+  p.empty {
+    word-break: auto-phrase;
+  }
   a {
     color: var(--hi);
   }
