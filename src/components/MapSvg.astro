@@ -146,9 +146,9 @@ const countryHref = (code: string) => withBase(`/countries/${code.toLowerCase()}
   .map-svg [data-state='written'] {
     fill: var(--fill);
   }
-  /* 本文がまだの国: 大陸の色を海の色に寄せてくすませる */
+  /* 本文がまだの国: 大陸の色を海の色に少し寄せる（掛け地図の色は残し、本文がある国とは見分けられる程度） */
   .map-svg [data-state='pending'] {
-    fill: color-mix(in srgb, var(--fill) 40%, var(--ocean));
+    fill: color-mix(in srgb, var(--fill) 70%, var(--ocean));
   }
 
   .map-svg a {

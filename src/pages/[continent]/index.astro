@@ -16,23 +16,25 @@ const model = buildMap({ kind: 'continent', continent: id }, { written: await wr
 ---
 <Base title={name}>
   <h1>{name}</h1>
-  <MapSvg model={model} label={`${name}の地図`} linkTo="country" class="continent-map" />
-  <section class="band" aria-label={`${name}の国旗`}>
-    {countries.length === 0 ? (
-      <p>準備中です。この大陸の国旗はまだありません。</p>
-    ) : (
-      <ul class="tiles">
-        {countries.map((c) => (
-          <li data-code={c.data.code} data-country-name={c.data.name}>
-            <a href={withBase(`/countries/${c.id}/`)}>
-              <img src={withBase(c.data.flag)} alt={`${c.data.name}の国旗`} width="160" height="107" loading="lazy" />
-              <span>{c.data.name}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    )}
-  </section>
+  <div class="layout">
+    <MapSvg model={model} label={`${name}の地図`} linkTo="country" />
+    <section class="band" aria-label={`${name}の国旗`}>
+      {countries.length === 0 ? (
+        <p>準備中です。この大陸の国旗はまだありません。</p>
+      ) : (
+        <ul class="tiles">
+          {countries.map((c) => (
+            <li data-code={c.data.code} data-country-name={c.data.name}>
+              <a href={withBase(`/countries/${c.id}/`)}>
+                <img src={withBase(c.data.flag)} alt={`${c.data.name}の国旗`} width="160" height="107" loading="lazy" />
+                <span>{c.data.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  </div>
   <p><a href={withBase('/')}>← 世界地図に戻る</a></p>
 </Base>
 
@@ -41,12 +43,17 @@ const model = buildMap({ kind: 'continent', continent: id }, { written: await wr
 </script>
 
 <style>
-  /* 本文がまだの国: 大陸の色を海の色に 55% 混ぜる */
-  :global(.continent-map [data-state='pending']) {
-    fill: color-mix(in srgb, var(--fill) 45%, var(--ocean));
-  }
-  :global(.continent-map .is-hot) {
-    fill: var(--hi);
+  /* 広い画面では地図を左、国旗の帯を右に並べ、帯が画面の下に隠れないようにする */
+  @media (min-width: 900px) {
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .layout .band {
+      margin: 0;
+    }
   }
   .band {
     margin: 1.5rem 0;
@@ -72,7 +79,11 @@ const model = buildMap({ kind: 'continent', continent: id }, { written: await wr
     gap: 0.25rem;
     text-decoration: none;
     color: #fff;
-    outline: none;
+    border-radius: 0.375rem;
+  }
+  .tiles a:focus-visible {
+    outline: 3px solid var(--hi);
+    outline-offset: 3px;
   }
   .tiles img {
     width: 100%;

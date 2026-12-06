@@ -334,7 +334,7 @@ Expected: FAIL
 Run: `npm run build && npm run test:build`
 Expected: PASS
 
-- [ ] **Step 5: テスト用の国で連動を確かめる**
+- [x] **Step 5: テスト用の国で連動を確かめる**
 
 国がまだ0件なので、作業中だけ `tests/unit/fixtures/ok/dk.md` を `src/content/countries/dk.md` に、`tests/unit/fixtures/public/flags/dk.svg` を `public/flags/dk.svg` に写してビルドし、Browser ペインで `/ai-flagpedia/europe/` を開く。タイルに乗せる・Tab でフォーカスするとデンマークが光る、地図のデンマークに乗せるとタイルが光る、地図のデンマークを押すと国のページへ移る、を確かめ、幅 375 のスクリーンショットも撮る。**確かめたら2つのファイルを消し、`git status` に残っていないことを確かめる**（本文は Task 5 の北欧の計画で、出典を読んで書くため）。
 
