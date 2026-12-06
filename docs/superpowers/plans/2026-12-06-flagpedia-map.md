@@ -144,7 +144,7 @@ git commit -m "地図データ: Natural Earth 1:50m を取り込み、国のデ�
     - `written` は本文がある国のコード（大文字）→ 表示名（Markdown の `name`）。本文がない加盟国の名前は `nameJa`
   - `MARKER_MAX_AREA: number`（px²。投影後の面積がこれ未満の加盟国に目印を付ける）
 
-- [ ] **Step 1: 失敗するテストを書く（`tests/unit/map-build.test.ts`）**
+- [x] **Step 1: 失敗するテストを書く（`tests/unit/map-build.test.ts`）**
 
 ```ts
 const written = new Map([['DK', 'デンマーク']]);
@@ -185,12 +185,12 @@ test.each(CONTINENTS.map((c) => c.id))('%s: その大陸の加盟国の重心が
 
 `centroidIn(m, code)` はテスト内のヘルパー: その国の目印があれば目印の位置、なければ `MapShape.d` を含む要素の重心（`build.ts` から `projectedCentroid(view, code): [number, number]` を export して使ってよい。その場合は Produces に足す）。
 
-- [ ] **Step 2: テストを実行して失敗を確かめる**
+- [x] **Step 2: テストを実行して失敗を確かめる**
 
 Run: `npx vitest run tests/unit/map-build.test.ts`
 Expected: FAIL
 
-- [ ] **Step 3: `views.ts` と `build.ts` を実装する**
+- [x] **Step 3: `views.ts` と `build.ts` を実装する**
 
 - 世界: `geoNaturalEarth1()` を幅 1000 に `fitWidth`、南極を除いて fit する
 - 大陸: `geoMercator()` を、大陸ごとの経緯度の範囲（`views.ts` の定数）に `fitExtent` し、`clipExtent` で枠の外を切る。オセアニアは `rotate([-160, 0])` で日付変更線をまたいでも1つながりにする。範囲はテスト「重心が viewBox の中にある」が通るように決める
@@ -198,12 +198,12 @@ Expected: FAIL
 - パスの座標は小数1桁に丸める（`geoPath().digits(1)`）
 - 本文がある国だけでなく、大陸外の形も描く（周りの陸地が見えるように）。ただし viewBox に入らない形は省く
 
-- [ ] **Step 4: テストを実行して通ることを確かめる**
+- [x] **Step 4: テストを実行して通ることを確かめる**
 
 Run: `npx vitest run tests/unit`
 Expected: PASS
 
-- [ ] **Step 5: コミット**
+- [x] **Step 5: コミット**
 
 ```bash
 git add src/lib/map tests/unit/map-build.test.ts
