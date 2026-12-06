@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { CONTINENTS } from '../../src/lib/continents';
-import { buildMap, projectedCentroid, type MapModel, type MapView } from '../../src/lib/map/build';
+import { buildMap, compactPath, projectedCentroid, type MapModel, type MapView } from '../../src/lib/map/build';
 import { loadMapCountries } from '../../src/lib/map/data';
 
 const written = new Map([['DK', 'デンマーク']]);
@@ -73,4 +73,24 @@ test('世界地図は幅 1000、パスの座標は小数1桁まで', () => {
   expect(m.width).toBe(1000);
   expect(m.shapes.every((s) => !/\d\.\d{2}/.test(s.d))).toBe(true);
   expect(m.graticule).not.toBe('');
+});
+test('世界: 目印は付けない（トップは大陸単位で反応する）', () => {
+  expect(buildMap({ kind: 'world' }, { written }).markers).toHaveLength(0);
+});
+test('世界: d と経緯線の長さの合計が 90,000 文字以下', () => {
+  const m = buildMap({ kind: 'world' }, { written });
+  const total = m.shapes.reduce((sum, s) => sum + s.d.length, 0) + m.graticule.length;
+  expect(total).toBeLessThanOrEqual(90_000);
+});
+test('世界: 小さな部分を省いても、加盟国はすべて形が1つ以上残る', () => {
+  const m = buildMap({ kind: 'world' }, { written });
+  const drawn = new Set(m.shapes.filter((s) => s.d !== '').map((s) => s.code));
+  const missing = loadMapCountries()
+    .filter((c) => c.member && !drawn.has(c.code))
+    .map((c) => c.code);
+  expect(missing).toEqual([]);
+});
+test('compactPath: 整数座標のパスを、同じ点の重なりを除いた相対座標に書き換える', () => {
+  expect(compactPath('M1,2L3,4L3,4L2,6ZM10,10L11,10Z')).toBe('M1,2l2,2-1,2zM10,10l1,0z');
+  expect(compactPath('')).toBe('');
 });

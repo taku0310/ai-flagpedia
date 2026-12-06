@@ -1,5 +1,6 @@
 import {
   geoCentroid,
+  geoGraticule,
   geoGraticule10,
   geoMercator,
   geoNaturalEarth1,
@@ -46,8 +47,11 @@ export type MapModel = {
   markers: MapMarker[];
 };
 
-/** 投影後の面積（px²）がこれ未満の加盟国に目印を付ける */
+/** 投影後の面積（px²）がこれ未満の加盟国に目印を付ける（大陸の地図だけ） */
 export const MARKER_MAX_AREA = 30;
+
+/** 世界地図で省く、投影後の面積（px²）がこれ未満の多角形の部分 */
+export const WORLD_MIN_PART_AREA = 2;
 
 type Frame = { projection: GeoProjection; width: number; height: number };
 
@@ -113,6 +117,50 @@ export function projectedCentroid(view: MapView, code: string): [number, number]
   return projection(geoCentroid(feature(country.geometry))) ?? [NaN, NaN];
 }
 
+/**
+ * 世界地図用: 投影後の面積が小さすぎる部分（MultiPolygon の1つ1つの多角形）を省く。
+ * 全部が小さいときは、いちばん大きい部分だけ残す（国ごと消えないように）。
+ */
+function dropTinyParts(
+  geometry: MapCountry['geometry'],
+  path: ReturnType<typeof geoPath>,
+): MapCountry['geometry'] {
+  if (geometry.type === 'Polygon') return geometry;
+  const parts = geometry.coordinates.map((coordinates) => ({
+    coordinates,
+    area: path.area({ type: 'Polygon', coordinates }),
+  }));
+  let kept = parts.filter((p) => p.area >= WORLD_MIN_PART_AREA);
+  if (kept.length === 0) kept = [parts.reduce((a, b) => (b.area > a.area ? b : a))];
+  return { type: 'MultiPolygon', coordinates: kept.map((p) => p.coordinates) };
+}
+
+/**
+ * 世界地図用: geoPath().digits(0) が出す「M x,y L x,y … Z」を、見た目を変えずに短くする。
+ * 丸めで重なった同じ点を除き、2点目以降を相対座標（l）で書く。
+ */
+export function compactPath(d: string): string {
+  let out = '';
+  for (const sub of d.split('M')) {
+    if (sub === '') continue;
+    const closed = sub.endsWith('Z');
+    const points = (closed ? sub.slice(0, -1) : sub).split('L').map((p) => p.split(',').map(Number));
+    const kept: number[][] = [];
+    for (const p of points) {
+      const last = kept[kept.length - 1];
+      if (!last || last[0] !== p[0] || last[1] !== p[1]) kept.push(p);
+    }
+    out += `M${kept[0][0]},${kept[0][1]}`;
+    for (let i = 1; i < kept.length; i++) {
+      const step = `${kept[i][0] - kept[i - 1][0]},${kept[i][1] - kept[i - 1][1]}`;
+      // 続く座標の区切りは空白。負の数なら符号が区切りになる
+      out += (i === 1 ? 'l' : step.startsWith('-') ? '' : ' ') + step;
+    }
+    if (closed) out += 'z';
+  }
+  return out;
+}
+
 function round1(n: number): number {
   return Math.round(n * 10) / 10;
 }
@@ -122,7 +170,9 @@ export function buildMap(
   opts: { written: Map<string, string>; highlight?: string },
 ): MapModel {
   const { projection, width, height } = frameOf(view);
-  const path = geoPath(projection).digits(1);
+  const world = view.kind === 'world';
+  // 世界地図はページが重くならないよう、座標を整数に丸め、小さな部分を省く
+  const path = geoPath(projection).digits(world ? 0 : 1);
   const areaPath = geoPath(projection);
 
   const shapes: MapShape[] = [];
@@ -144,10 +194,13 @@ export function buildMap(
 
     const highlighted = state !== 'inert' && c.code !== null && c.code === opts.highlight;
 
-    const d = path(feature(c.geometry)) ?? '';
+    const geometry = world ? dropTinyParts(c.geometry, areaPath) : c.geometry;
+    const raw = path(feature(geometry)) ?? '';
+    const d = world ? compactPath(raw) : raw;
     if (d !== '') shapes.push({ code: c.code, name, continent, d, state, highlighted });
 
-    if (state !== 'inert' && c.code && !marked.has(c.code)) {
+    // 目印は大陸の地図だけ（世界地図は大陸単位で反応する）
+    if (!world && state !== 'inert' && c.code && !marked.has(c.code)) {
       marked.add(c.code);
       const area = areaPath.area(feature(primary.geometry));
       if (area < MARKER_MAX_AREA) {
@@ -162,7 +215,7 @@ export function buildMap(
   return {
     width,
     height,
-    graticule: path(geoGraticule10()) ?? '',
+    graticule: path(world ? geoGraticule().step([30, 30])() : geoGraticule10()) ?? '',
     shapes,
     markers,
   };
