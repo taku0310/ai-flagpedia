@@ -37,8 +37,10 @@ argument-hint: <document_type> <project> <document_filename>
    `document`列は拡張子まで含めた`<document>.md`にする（`/quality-gate`と`list_open.py`はこの値で行を選ぶ）。
 4. `scripts/review-management/dedupe.py`を実行し、既存指摘との決定的な重複を
    除去する（一致すればCLOSEDからの再オープン、未一致は次の採番へ）。
-5. `scripts/review-management/assign_ids.py`を実行し、未一致の指摘に
-   `review_id`を採番して`reviews/<project>/<document>.review.csv`へ追記する。
+5. `scripts/review-management/assign_ids.py --traceability traceability/<project>.csv`を実行し、
+   未一致の指摘に`review_id`を採番して`reviews/<project>/<document>.review.csv`へ追記する。
+   同時に、指摘の`related_req_id`・`related_des_id`が`traceability/<project>.csv`の
+   `rev_id`の行として入る（1行1組。すでにある行は足さない）。
 6. `scripts/review-management/validate_csv.py reviews/<project>/<document>.review.csv --document-type <document_type>`
    を実行し、スキーマ違反（カンマ混入・failure_scenario空欄・severity不正値・
    レビュー観点のidでないcategory等）がないか検証する。
