@@ -400,7 +400,7 @@ git commit -m "画面: 国のページの位置の地図と本文の面"
 **Files:**
 - Modify: `tests/build/pages.test.ts`
 
-- [ ] **Step 1: ページの重さのテストを足す**
+- [x] **Step 1: ページの重さのテストを足す**
 
 ```ts
 test('すべての HTML が 150KB 以下', () => {
@@ -409,7 +409,7 @@ test('すべての HTML が 150KB 以下', () => {
 });
 ```
 
-- [ ] **Step 2: 全体のチェックを通す**
+- [x] **Step 2: 全体のチェックを通す**
 
 Run: `python3 scripts/check.py`
 Expected: 終了コード 0（lint・型検査・単体テスト・ビルド・ビルド後テスト）。`python3 scripts/check.py --quick` が 60 秒以内に終わることも確かめる

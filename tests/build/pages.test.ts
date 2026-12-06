@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { CONTINENTS } from '../../src/lib/continents';
@@ -35,6 +35,11 @@ test('トップに大陸のボタンも6つある（地図を使わなくても�
 });
 test('Zen Maru Gothic を読み込む', () => {
   expect(html('index.html')).toContain('family=Zen+Maru+Gothic');
+});
+
+test('すべての HTML が 150KB 以下', () => {
+  const heavy = htmlFiles().filter((f) => statSync(f).size > 150 * 1024);
+  expect(heavy).toEqual([]);
 });
 
 test('国のない大陸は「準備中」と出る', () => {
