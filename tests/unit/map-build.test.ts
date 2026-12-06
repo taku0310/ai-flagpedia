@@ -68,11 +68,16 @@ test('同じコードの形はすべてその国のもの: 大陸・名前・状
     expect(codes.length).toBe(new Set(codes).size);
   }
 });
-test('世界地図は幅 1000、パスの座標は小数1桁まで', () => {
+test('世界地図は幅 1000、パスの座標はすべて整数', () => {
   const m = buildMap({ kind: 'world' }, { written });
   expect(m.width).toBe(1000);
-  expect(m.shapes.every((s) => !/\d\.\d{2}/.test(s.d))).toBe(true);
+  expect(m.shapes.every((s) => !/\./.test(s.d))).toBe(true);
   expect(m.graticule).not.toBe('');
+});
+test('大陸地図のパスの座標は小数1桁まで', () => {
+  const m = buildMap({ kind: 'continent', continent: 'europe' }, { written });
+  expect(m.shapes.length).toBeGreaterThan(0);
+  expect(m.shapes.every((s) => !/\d\.\d{2}/.test(s.d))).toBe(true);
 });
 test('世界: 目印は付けない（トップは大陸単位で反応する）', () => {
   expect(buildMap({ kind: 'world' }, { written }).markers).toHaveLength(0);

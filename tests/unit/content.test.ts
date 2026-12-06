@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
 import matter from 'gray-matter';
+import type { ContinentId } from '../../src/lib/continents';
 import { checkCountryAgainstMap, checkCountryFile } from '../../src/lib/validate';
 
 const root = (p: string) => fileURLToPath(new URL(`../../${p}`, import.meta.url));
@@ -17,7 +18,10 @@ test('すべての国のファイルが必須項目・見出し・出典・画�
 test('すべての国の code と continent が地図データと合っている', () => {
   const errors = files.flatMap((f) => {
     const { data } = matter(readFileSync(`${countriesDir}/${f}`, 'utf-8'));
-    return checkCountryAgainstMap(data.code, data.continent).map((e) => `${f}: ${e}`);
+    if (typeof data.code !== 'string' || typeof data.continent !== 'string') {
+      return [`${f}: code と continent が文字列でない`];
+    }
+    return checkCountryAgainstMap(data.code, data.continent as ContinentId).map((e) => `${f}: ${e}`);
   });
   expect(errors).toEqual([]);
 });

@@ -49,6 +49,8 @@ for (const s of model.shapes) {
     items.push({ link: null, shapes: [s] });
   }
 }
+/** 目印がある国は、目印だけをリンクにする（形まで押せるとタブ停止と読み上げが二重になる） */
+const markerCodes = new Set(model.markers.map((m) => m.code));
 const countryHref = (code: string) => withBase(`/countries/${code.toLowerCase()}/`);
 ---
 <svg
@@ -82,7 +84,7 @@ const countryHref = (code: string) => withBase(`/countries/${code.toLowerCase()}
   ) : (
     <>
       {items.map((item) =>
-        item.link ? (
+        item.link && !markerCodes.has(item.link.code) ? (
           <a href={countryHref(item.link.code)} data-in-map aria-label={item.link.name} class="country">
             {item.shapes.map((s) => (
               <path d={s.d} data-code={s.code ?? undefined} data-state={s.state} data-highlighted={s.highlighted ? '' : undefined} class={fillClass(s)}><title>{s.name}</title></path>
@@ -199,7 +201,7 @@ const countryHref = (code: string) => withBase(`/countries/${code.toLowerCase()}
   }
 
   /* タイルと連動して光らせる（src/scripts/map-link.ts が .is-hot を付ける） */
-  .map-svg .is-hot {
+  .map-svg .is-hot:not([data-state='inert']) {
     fill: var(--hi);
   }
   .map-svg .marker,

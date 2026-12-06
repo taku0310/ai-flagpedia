@@ -93,6 +93,18 @@ describe.skipIf(countryCodes.length === 0)('国のページ', () => {
     }
   });
 
+  test('大陸ページの地図で、押せない灰色の形（inert）はリンクの中になく、国ごとのリンクは1つだけ', () => {
+    for (const c of CONTINENTS) {
+      const page = html(`${c.id}/index.html`);
+      const svg = page.match(/<svg[^>]*class="[^"]*map-svg[\s\S]*?<\/svg>/)?.[0] ?? '';
+      expect(svg).not.toBe('');
+      // <a>…</a> の中に data-state="inert" の要素がない
+      for (const a of svg.matchAll(/<a\b[\s\S]*?<\/a>/g)) expect(a[0]).not.toContain('data-state="inert"');
+      const hrefs = [...svg.matchAll(/<a[^>]*href="\/ai-flagpedia\/countries\/([a-z]{2})\/"/g)].map((m) => m[1]);
+      expect(hrefs.length).toBe(new Set(hrefs).size);
+    }
+  });
+
   test('大陸ページの国が五十音順', () => {
     // 国のある大陸ページをすべて調べる（どの大陸から国が入るかは決めない）
     const lists = CONTINENTS.map((c) =>

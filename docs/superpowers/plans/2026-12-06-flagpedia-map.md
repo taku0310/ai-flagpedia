@@ -414,7 +414,7 @@ test('すべての HTML が 150KB 以下', () => {
 Run: `python3 scripts/check.py`
 Expected: 終了コード 0（lint・型検査・単体テスト・ビルド・ビルド後テスト）。`python3 scripts/check.py --quick` が 60 秒以内に終わることも確かめる
 
-- [ ] **Step 3: キーボードと動きの確認**
+- [x] **Step 3: キーボードと動きの確認**
 
 Browser ペインで、トップ→大陸→国を Tab と Enter だけで移れること、フォーカスがどこでも見えることを確かめる。`prefers-reduced-motion` を有効にして動きが止まることを確かめる。
 

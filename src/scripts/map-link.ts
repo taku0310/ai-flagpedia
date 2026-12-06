@@ -1,3 +1,4 @@
+import { LINKABLE_SELECTOR } from '../lib/map-link-selector';
 /**
  * 地図の形・目印と国旗タイルを連動させる。
  * ページ内の [data-code] の要素に乗せる（pointerenter）かフォーカスする（focusin）と、
@@ -6,7 +7,9 @@
  * [data-code] の要素がないページでは何もしない。
  */
 const HOT = 'is-hot';
-const elements = [...document.querySelectorAll<Element>('[data-code]')];
+/** 光らせる・連動させる対象。灰色の形（他の大陸・加盟国でない地域）は押せないので含めない。 */
+const LINKABLE = LINKABLE_SELECTOR;
+const elements = [...document.querySelectorAll<Element>(LINKABLE)];
 
 let hovered: string | null = null;
 let focused: string | null = null;
@@ -21,7 +24,7 @@ function render(): void {
 /** フォーカスされた要素のコード。タイルは祖先の <li>、地図のリンクは中の形が data-code を持つ。 */
 function codeOfFocus(target: EventTarget | null): string | null {
   if (!(target instanceof Element)) return null;
-  const el = target.closest('[data-code]') ?? target.querySelector('[data-code]');
+  const el = target.closest(LINKABLE) ?? target.querySelector(LINKABLE);
   return el?.getAttribute('data-code') ?? null;
 }
 
@@ -45,5 +48,11 @@ if (elements.length > 0) {
   document.addEventListener('focusout', () => {
     focused = null;
     render();
+  });
+  // ブラウザの「戻る」でページが復元されたとき、光りっぱなしにならないようにする
+  window.addEventListener('pageshow', () => {
+    hovered = null;
+    focused = null;
+    for (const el of document.querySelectorAll('.' + HOT)) el.classList.remove(HOT);
   });
 }
