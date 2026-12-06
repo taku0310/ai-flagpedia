@@ -229,7 +229,7 @@ git commit -m "地図: ページごとの投影と、描く形・目印の組み
   - `writtenMap(): Promise<Map<string, string>>`（`src/lib/countries.ts` に足す。全大陸の本文がある国のコード → name）
   - CSS 変数（`tokens.css`）: `--ocean --ocean-deep --grid --hi --paper --ink --c-asia --c-europe --c-africa --c-north-america --c-south-america --c-oceania`
 
-- [ ] **Step 1: 失敗するビルド後テストを足す（`tests/build/pages.test.ts`）**
+- [x] **Step 1: 失敗するビルド後テストを足す（`tests/build/pages.test.ts`）**
 
 ```ts
 test('トップに世界地図があり、地図から6大陸へ移れる', () => {
@@ -246,12 +246,12 @@ test('Zen Maru Gothic を読み込む', () => {
 });
 ```
 
-- [ ] **Step 2: 実行して失敗を確かめる**
+- [x] **Step 2: 実行して失敗を確かめる**
 
 Run: `npm run build && npm run test:build`
 Expected: FAIL（地図がない）
 
-- [ ] **Step 3: `tokens.css`、`Base.astro`、`MapSvg.astro`、トップを実装する**
+- [x] **Step 3: `tokens.css`、`Base.astro`、`MapSvg.astro`、トップを実装する**
 
 - `Base.astro`: Google Fonts の `<link>`（`preconnect` 付き、`display=swap`、ウェイト 500;900）、`tokens.css` の読み込み、背景は `--ocean`、文字は白。ヘッダーは「ai-flagpedia」を丸ゴシック 900 で。`color-scheme: light dark` は外す
 - トップ: 見出し「どの大陸の旗を見にいく？」、説明「地図の大陸を押すと、その大陸の国旗が並びます」、`buildMap({kind:'world'}, {written: await writtenMap()})` を `linkTo="continent"` で、その下に大陸のボタン6つ（大陸の色の面に濃い文字）
@@ -259,7 +259,7 @@ Expected: FAIL（地図がない）
 - 地図の見た目: 国境は `--ocean` の線、経緯線は `--grid`。大陸の `<a>` に `:hover` と `:focus-visible` で明るく（`filter: brightness(1.12)`）、フォーカスは `--hi` の輪郭。`inert` の形は海に近い灰青
 - `prefers-reduced-motion: reduce` では `transition: none`
 
-- [ ] **Step 4: 実行して通ることを確かめる**
+- [x] **Step 4: 実行して通ることを確かめる**
 
 Run: `npm run build && npm run test:build`
 Expected: PASS（既存の「すべての href と src が /ai-flagpedia/ で始まる」も含めて）
@@ -268,7 +268,7 @@ Expected: PASS（既存の「すべての href と src が /ai-flagpedia/ で始
 
 `npm run dev` を Browser ペインで開き、幅 1280 と 375 でスクリーンショットを撮る。大陸に乗せると明るくなり、名前が出ること、Tab キーで大陸を順に選べてフォーカスが見えることを確かめる。設計書の見本（教室の掛け地図）と比べて違和感があれば直す。
 
-- [ ] **Step 6: コミット**
+- [x] **Step 6: コミット**
 
 ```bash
 git add src tests/build

@@ -1,0 +1,24 @@
+/* 案 A「教室の掛け地図」の配色。OS のダークモードには追従しない（この配色で固定） */
+:root {
+  /* 海（背景）と、海の濃い面 */
+  --ocean: #1f5f75;
+  --ocean-deep: #174a5c;
+  /* 経線・緯線（白の 13%） */
+  --grid: rgb(255 255 255 / 0.13);
+  /* 選んだ・光らせる色 */
+  --hi: #ffe66d;
+  /* 本文の面と文字 */
+  --paper: #f5f7f8;
+  --ink: #1c2b33;
+  /* 大陸の色 */
+  --c-asia: #f2c14e;
+  --c-europe: #f49fb6;
+  --c-africa: #9bd3ae;
+  --c-north-america: #b9a6e3;
+  --c-south-america: #f7a072;
+  --c-oceania: #8ecde6;
+  /* 押せない形（海に近い灰青） */
+  --inert: #4a7686;
+
+  --font: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+}

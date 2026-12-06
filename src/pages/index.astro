@@ -1,13 +1,19 @@
 ---
+import MapSvg from '../components/MapSvg.astro';
 import Base from '../layouts/Base.astro';
 import { CONTINENTS } from '../lib/continents';
+import { writtenMap } from '../lib/countries';
+import { buildMap } from '../lib/map/build';
 import { withBase } from '../lib/url';
+
+const model = buildMap({ kind: 'world' }, { written: await writtenMap() });
 ---
 <Base title="ai-flagpedia">
-  <h1>大陸を選ぶ</h1>
-  <p>国旗が作られた経緯、デザインの意味、政治や歴史の背景を読めます。</p>
+  <h1>どの大陸の旗を見にいく？</h1>
+  <p>地図の大陸を押すと、その大陸の国旗が並びます</p>
+  <MapSvg model={model} label="世界地図" linkTo="continent" />
   <ul class="continents">
-    {CONTINENTS.map((c) => <li><a href={withBase(`/${c.id}/`)}>{c.name}</a></li>)}
+    {CONTINENTS.map((c) => <li><a href={withBase(`/${c.id}/`)} class={`c-${c.id}`}>{c.name}</a></li>)}
   </ul>
 </Base>
 
@@ -15,17 +21,39 @@ import { withBase } from '../lib/url';
   .continents {
     list-style: none;
     padding: 0;
+    margin: 1.5rem 0;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
     gap: 0.75rem;
   }
   .continents a {
     display: block;
-    padding: 1rem;
-    border: 1px solid currentColor;
-    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
     text-align: center;
     text-decoration: none;
-    color: inherit;
+    font-weight: 900;
+    color: var(--ink);
+    background: var(--fill);
+    transition: filter 0.15s ease;
+  }
+  .continents a:hover,
+  .continents a:focus-visible {
+    filter: brightness(1.12);
+  }
+  .continents a:focus-visible {
+    outline: 3px solid var(--hi);
+    outline-offset: 2px;
+  }
+  .c-asia { --fill: var(--c-asia); }
+  .c-europe { --fill: var(--c-europe); }
+  .c-africa { --fill: var(--c-africa); }
+  .c-north-america { --fill: var(--c-north-america); }
+  .c-south-america { --fill: var(--c-south-america); }
+  .c-oceania { --fill: var(--c-oceania); }
+  @media (prefers-reduced-motion: reduce) {
+    .continents a {
+      transition: none;
+    }
   }
 </style>

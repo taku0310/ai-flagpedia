@@ -24,6 +24,19 @@ test('トップに6大陸すべてへのリンクがある', () => {
   for (const c of CONTINENTS) expect(top).toContain(`href="/ai-flagpedia/${c.id}/"`);
 });
 
+test('トップに世界地図があり、地図から6大陸へ移れる', () => {
+  const top = html('index.html');
+  expect(top).toMatch(/<svg[^>]*role="img"[^>]*aria-label="世界地図"/);
+  for (const c of CONTINENTS) expect(top).toMatch(new RegExp(`<a[^>]*href="/ai-flagpedia/${c.id}/"[^>]*aria-label="${c.name}"`));
+});
+test('トップに大陸のボタンも6つある（地図を使わなくても選べる）', () => {
+  const top = html('index.html');
+  for (const c of CONTINENTS) expect(top).toMatch(new RegExp(`<a[^>]*href="/ai-flagpedia/${c.id}/"[^>]*>\\s*${c.name}\\s*</a>`));
+});
+test('Zen Maru Gothic を読み込む', () => {
+  expect(html('index.html')).toContain('family=Zen+Maru+Gothic');
+});
+
 test('国のない大陸は「準備中」と出る', () => {
   // 第1段階はヨーロッパだけ。アジアには国がない
   expect(html('asia/index.html')).toContain('準備中');
