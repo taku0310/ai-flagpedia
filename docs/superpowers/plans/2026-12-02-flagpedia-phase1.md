@@ -123,10 +123,10 @@ test('大陸ページの国が五十音順', ...);                       // Intl
 - Create: `.github/workflows/deploy.yml`
 
 - [x] **Step 1:** `deploy.yml` を書く: `on: push: branches: [main]` と `workflow_dispatch`。`actions/setup-node`（`.nvmrc`）、`npm ci`、`npm run build`、`actions/upload-pages-artifact@v3`（`path: dist`）、`actions/deploy-pages@v4`。`permissions: pages: write, id-token: write, contents: read`。
-- [ ] **Step 2:** ユーザーに、GitHub の Settings → Pages → Source を「GitHub Actions」にしてもらう（リポジトリの設定の変更なので、ユーザーが行う）。
-- [ ] **Step 3:** ここまでを push して PR を作り（draft）、CI の `check` が合格することを確かめる。ユーザーにマージを頼む。
-- [ ] **Step 4:** マージ後、`deploy` が成功し、`https://taku0310.github.io/ai-flagpedia/` でトップと「準備中」の大陸ページが開くことを確かめる。
-- [ ] **Step 5:** ユーザーの了解を得て `bash scripts/setup/protect_main.sh taku0310/ai-flagpedia` を実行し、`gh api repos/taku0310/ai-flagpedia/branches/main/protection` で `check` が必須になったことを確かめる。
+- [x] **Step 2:** ユーザーに、GitHub の Settings → Pages → Source を「GitHub Actions」にしてもらう（リポジトリの設定の変更なので、ユーザーが行う）。
+- [x] **Step 3:** ここまでを push して PR を作り（draft）、CI の `check` が合格することを確かめる。ユーザーにマージを頼む。
+- [x] **Step 4:** マージ後、`deploy` が成功し、`https://taku0310.github.io/ai-flagpedia/` でトップと「準備中」の大陸ページが開くことを確かめる。
+- [x] **Step 5:** ユーザーの了解を得て `bash scripts/setup/protect_main.sh taku0310/ai-flagpedia` を実行し、`gh api repos/taku0310/ai-flagpedia/branches/main/protection` で `check` が必須になったことを確かめる。
 
 ### Task 5: 北欧5か国の本文と国旗
 
@@ -138,7 +138,7 @@ test('大陸ページの国が五十音順', ...);                       // Intl
 - [x] **Step 3:** 下書きとは別のサブエージェントに照合させる。渡すもの: 国の Markdown と、出典の URL。頼むこと: 出典のページを開き、本文の主張ごとに「出典で確かめられる／出典と食い違う／出典に書いていない」を判定し、`docs/content-review/2026-12-nordic.md` に国ごとに書く。書き写しに近い箇所があれば、それも挙げる。
 - [x] **Step 4:** 食い違いと「出典に書いていない」主張がない国は、そのまま入れる。ある国だけ、該当箇所をユーザーに示して判断を仰ぎ、決まったとおりに直す。
 - [x] **Step 5:** Run: `python3 scripts/check.py`。Expected: 終了コード 0（国ページの検査がスキップされずに通る）。
-- [ ] **Step 6:** push して PR を作り、CI 合格後にユーザーにマージを頼む。マージ後、Pages で5か国のページが開くことを確かめる。
+- [x] **Step 6:** push して PR を作り、CI 合格後にユーザーにマージを頼む。マージ後、Pages で5か国のページが開くことを確かめる。
 
 ### Task 6: 台帳と、文書レビュー基盤の確認（R1）
 
