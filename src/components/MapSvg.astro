@@ -9,6 +9,7 @@ import { withBase } from '../lib/url';
  * - linkTo 'continent': 同じ大陸の形を1つのリンクにまとめる（トップの世界地図）
  * - linkTo 'country': 本文がある国（written）の形と目印だけを国のページへのリンクにする
  * - linkTo 'none': リンクなし
+ * 地図の中の国のリンクには data-in-map を付け、国旗タイルのリンクと区別する。
  * 同じコードの形が複数あることがある（オーストラリアなど）ので、リンクはコードごとに1つにまとめる。
  */
 interface Props {
@@ -82,7 +83,7 @@ const countryHref = (code: string) => withBase(`/countries/${code.toLowerCase()}
     <>
       {items.map((item) =>
         item.link ? (
-          <a href={countryHref(item.link.code)} aria-label={item.link.name} class="country">
+          <a href={countryHref(item.link.code)} data-in-map aria-label={item.link.name} class="country">
             {item.shapes.map((s) => (
               <path d={s.d} data-code={s.code ?? undefined} data-state={s.state} class={fillClass(s)}><title>{s.name}</title></path>
             ))}
@@ -101,7 +102,7 @@ const countryHref = (code: string) => withBase(`/countries/${code.toLowerCase()}
           </circle>
         );
         return linkTo === 'country' && m.state === 'written' ? (
-          <a href={countryHref(m.code)} aria-label={m.name} class="country">{dot}</a>
+          <a href={countryHref(m.code)} data-in-map aria-label={m.name} class="country">{dot}</a>
         ) : (
           dot
         );
@@ -192,10 +193,25 @@ const countryHref = (code: string) => withBase(`/countries/${code.toLowerCase()}
     opacity: 1;
   }
 
+  /* タイルと連動して光らせる（src/scripts/map-link.ts が .is-hot を付ける） */
+  .map-svg .is-hot {
+    fill: var(--hi);
+  }
+  .map-svg .marker,
+  .map-svg a.country > .marker {
+    transition: r 0.15s ease, fill 0.15s ease, filter 0.15s ease;
+  }
+  .map-svg .marker.is-hot {
+    r: 9px;
+    stroke: var(--ocean-deep);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .map-svg a > g,
     .map-svg a.country > *,
-    .map-svg .continent-name {
+    .map-svg .continent-name,
+    .map-svg .marker,
+    .map-svg a.country > .marker {
       transition: none;
     }
   }

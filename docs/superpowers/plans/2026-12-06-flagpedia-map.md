@@ -289,7 +289,7 @@ git commit -m "画面: 教室の掛け地図の配色と、トップの世界地
   - ページ内の `[data-code]` の要素（地図の形・目印・タイルの `<li>`）に `pointerenter` / `focusin` したら、同じ `data-code` を持つ要素すべてに `.is-hot` を付け、`pointerleave` / `focusout` で外す
   - タイルの `<li>` には `data-code` を付ける（既存の `data-country-name` は残す）
 
-- [ ] **Step 1: 失敗するビルド後テストを足す**
+- [x] **Step 1: 失敗するビルド後テストを足す**
 
 ```ts
 test.each(CONTINENTS.map((c) => [c.id, c.name]))('%s の大陸ページに拡大地図がある', (id, name) => {
@@ -316,12 +316,12 @@ test('大陸ページの地図で押せるのは本文がある国だけで、�
 
 （地図の中のリンクには `data-in-map` 属性を付け、タイルのリンクと区別する。`MapSvg.astro` で付ける）
 
-- [ ] **Step 2: 実行して失敗を確かめる**
+- [x] **Step 2: 実行して失敗を確かめる**
 
 Run: `npm run build && npm run test:build`
 Expected: FAIL
 
-- [ ] **Step 3: 大陸ページと `map-link.ts` を実装する**
+- [x] **Step 3: 大陸ページと `map-link.ts` を実装する**
 
 - 見出しは大陸名、その下に拡大地図（`aria-label="<大陸名>の地図"`）、その下に `--ocean-deep` の帯に国旗タイル（角を少し丸め、白い細いふち。`.is-hot` で `--hi` のふちと `--hi` の国名）
 - 地図の `written` は大陸の色、`pending` は大陸の色を `--ocean` に 55% 混ぜた色（`color-mix(in srgb, var(--c-europe) 45%, var(--ocean))`）、`.is-hot` の形は `--hi`、目印は丸（`.is-hot` で大きく `--hi`）
@@ -329,7 +329,7 @@ Expected: FAIL
 - 「← 世界地図に戻る」（`withBase('/')`）
 - `map-link.ts` は `<script>` で読み込む（Astro が束ねる）
 
-- [ ] **Step 4: 実行して通ることを確かめる**
+- [x] **Step 4: 実行して通ることを確かめる**
 
 Run: `npm run build && npm run test:build`
 Expected: PASS
@@ -338,7 +338,7 @@ Expected: PASS
 
 国がまだ0件なので、作業中だけ `tests/unit/fixtures/ok/dk.md` を `src/content/countries/dk.md` に、`tests/unit/fixtures/public/flags/dk.svg` を `public/flags/dk.svg` に写してビルドし、Browser ペインで `/ai-flagpedia/europe/` を開く。タイルに乗せる・Tab でフォーカスするとデンマークが光る、地図のデンマークに乗せるとタイルが光る、地図のデンマークを押すと国のページへ移る、を確かめ、幅 375 のスクリーンショットも撮る。**確かめたら2つのファイルを消し、`git status` に残っていないことを確かめる**（本文は Task 5 の北欧の計画で、出典を読んで書くため）。
 
-- [ ] **Step 6: コミット**
+- [x] **Step 6: コミット**
 
 ```bash
 git add src tests/build

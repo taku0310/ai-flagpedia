@@ -42,6 +42,13 @@ test('国のない大陸は「準備中」と出る', () => {
   expect(html('asia/index.html')).toContain('準備中');
 });
 
+test.each(CONTINENTS.map((c) => [c.id, c.name]))('%s の大陸ページに拡大地図がある', (id, name) => {
+  expect(html(`${id}/index.html`)).toMatch(new RegExp(`<svg[^>]*role="group"[^>]*aria-label="${name}の地図"`));
+});
+test('国のない大陸の地図には、国のページへのリンクがない', () => {
+  expect(html('asia/index.html')).not.toContain('href="/ai-flagpedia/countries/');
+});
+
 test('すべての href と src が /ai-flagpedia/ で始まる（外部リンクとページ内リンクを除く）', () => {
   const bad: string[] = [];
   for (const f of htmlFiles()) {
@@ -60,6 +67,16 @@ describe.skipIf(countryCodes.length === 0)('国のページ', () => {
       const page = html(`countries/${code}/index.html`);
       for (const h of ['経緯', 'デザインの意味', '政治・歴史の背景']) expect(page, code).toMatch(new RegExp(`<h2[^>]*>${h}</h2>`));
       expect(page, code).toContain('出典');
+    }
+  });
+
+  test('大陸ページの地図で押せるのは本文がある国だけで、すべての国にタイルもある', () => {
+    for (const c of CONTINENTS) {
+      const page = html(`${c.id}/index.html`);
+      const mapLinks = [...page.matchAll(/<a[^>]*href="\/ai-flagpedia\/countries\/([a-z]{2})\/"[^>]*data-in-map/g)].map((m) => m[1]);
+      const tiles = [...page.matchAll(/<li[^>]*data-code="([A-Z]{2})"/g)].map((m) => m[1].toLowerCase());
+      expect(new Set(mapLinks)).toEqual(new Set(tiles));
+      for (const code of tiles) expect(countryCodes).toContain(code);
     }
   });
 

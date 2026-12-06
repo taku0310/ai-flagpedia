@@ -1,7 +1,9 @@
 ---
+import MapSvg from '../../components/MapSvg.astro';
 import Base from '../../layouts/Base.astro';
 import { CONTINENTS, type ContinentId } from '../../lib/continents';
-import { countriesOf } from '../../lib/countries';
+import { countriesOf, writtenMap } from '../../lib/countries';
+import { buildMap } from '../../lib/map/build';
 import { withBase } from '../../lib/url';
 
 export function getStaticPaths() {
@@ -10,29 +12,54 @@ export function getStaticPaths() {
 
 const { id, name } = Astro.props as { id: ContinentId; name: string };
 const countries = await countriesOf(id);
+const model = buildMap({ kind: 'continent', continent: id }, { written: await writtenMap() });
 ---
 <Base title={name}>
   <h1>{name}</h1>
-  {countries.length === 0 ? (
-    <p>準備中です。この大陸の国旗はまだありません。</p>
-  ) : (
-    <ul class="tiles">
-      {countries.map((c) => (
-        <li data-country-name={c.data.name}>
-          <a href={withBase(`/countries/${c.id}/`)}>
-            <img src={withBase(c.data.flag)} alt={`${c.data.name}の国旗`} width="160" height="107" loading="lazy" />
-            <span>{c.data.name}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  )}
-  <p><a href={withBase('/')}>← 大陸の一覧に戻る</a></p>
+  <MapSvg model={model} label={`${name}の地図`} linkTo="country" class="continent-map" />
+  <section class="band" aria-label={`${name}の国旗`}>
+    {countries.length === 0 ? (
+      <p>準備中です。この大陸の国旗はまだありません。</p>
+    ) : (
+      <ul class="tiles">
+        {countries.map((c) => (
+          <li data-code={c.data.code} data-country-name={c.data.name}>
+            <a href={withBase(`/countries/${c.id}/`)}>
+              <img src={withBase(c.data.flag)} alt={`${c.data.name}の国旗`} width="160" height="107" loading="lazy" />
+              <span>{c.data.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+  <p><a href={withBase('/')}>← 世界地図に戻る</a></p>
 </Base>
 
+<script>
+  import '../../scripts/map-link';
+</script>
+
 <style>
+  /* 本文がまだの国: 大陸の色を海の色に 55% 混ぜる */
+  :global(.continent-map [data-state='pending']) {
+    fill: color-mix(in srgb, var(--fill) 45%, var(--ocean));
+  }
+  :global(.continent-map .is-hot) {
+    fill: var(--hi);
+  }
+  .band {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background: var(--ocean-deep);
+  }
+  .band p {
+    margin: 0;
+  }
   .tiles {
     list-style: none;
+    margin: 0;
     padding: 0;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
@@ -44,12 +71,32 @@ const countries = await countriesOf(id);
     align-items: center;
     gap: 0.25rem;
     text-decoration: none;
-    color: inherit;
+    color: #fff;
+    outline: none;
   }
   .tiles img {
     width: 100%;
     aspect-ratio: 3 / 2;
     object-fit: contain;
-    border: 1px solid #8884;
+    border: 2px solid rgb(255 255 255 / 0.85);
+    border-radius: 0.375rem;
+    transition: border-color 0.15s ease;
+  }
+  .tiles span {
+    transition: color 0.15s ease;
+  }
+  .tiles li.is-hot img,
+  .tiles a:focus-visible img {
+    border-color: var(--hi);
+  }
+  .tiles li.is-hot span,
+  .tiles a:focus-visible span {
+    color: var(--hi);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tiles img,
+    .tiles span {
+      transition: none;
+    }
   }
 </style>
