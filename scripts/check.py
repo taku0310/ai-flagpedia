@@ -43,6 +43,7 @@ QUICK: list[list[str]] = [
 FULL: list[list[str]] = [
     ["npm", "run", "build"],
     ["npm", "run", "test:build"],
+    ["npm", "run", "test:e2e"],
 ]
 
 EMPTY_MESSAGE = (

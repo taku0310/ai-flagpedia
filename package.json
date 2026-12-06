@@ -12,7 +12,9 @@
     "test": "vitest run tests/unit",
     "build": "astro build",
     "map:build": "node scripts/map/build-map.mjs",
-    "test:build": "vitest run tests/build --passWithNoTests"
+    "test:build": "vitest run tests/build --passWithNoTests",
+    "screenshots": "astro build && node scripts/screenshots.mjs",
+    "test:e2e": "vitest run tests/e2e"
   },
   "dependencies": {
     "astro": "^7.4.14",
@@ -27,6 +29,7 @@
     "eslint": "^10.16.0",
     "eslint-plugin-astro": "^3.2.3",
     "mapshaper": "^0.8.19",
+    "playwright": "^1.65.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2"

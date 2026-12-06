@@ -41,7 +41,8 @@
 
 - 言語 / フレームワーク: TypeScript、Astro 7（静的サイト）。Node.js 26（`.nvmrc`）
 - ビルド: `npm run build`（`dist/` に出力。GitHub Pages の `base` は `/ai-flagpedia`）
-- テスト: `npm test`（単体・データの検査、Vitest）、`npm run test:build`（ビルド後のページの検査）
+- テスト: `npm test`（単体・データの検査、Vitest）、`npm run test:build`（ビルド後のページの検査）、`npm run test:e2e`（ブラウザで操作して確かめる検査、Playwright。初回だけ `npx playwright install chromium --only-shell` が要る）
+- スクリーンショット: `npm run screenshots`（`.cache/screenshots/` に保存。検査ではないので `scripts/check.py` には入れない）
 - lint: `npm run lint`（ESLint）、`npm run check`（`astro check`）
 
 （ここに書いたコマンドは `scripts/check.py` の `QUICK` / `FULL` にも登録する）
