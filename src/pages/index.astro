@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTINENTS } from '../lib/continents';
+import { withBase } from '../lib/url';
+---
+<Base title="ai-flagpedia">
+  <h1>大陸を選ぶ</h1>
+  <p>国旗が作られた経緯、デザインの意味、政治や歴史の背景を読めます。</p>
+  <ul class="continents">
+    {CONTINENTS.map((c) => <li><a href={withBase(`/${c.id}/`)}>{c.name}</a></li>)}
+  </ul>
+</Base>
+
+<style>
+  .continents {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: 0.75rem;
+  }
+  .continents a {
+    display: block;
+    padding: 1rem;
+    border: 1px solid currentColor;
+    border-radius: 0.5rem;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+  }
+</style>
