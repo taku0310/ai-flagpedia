@@ -13,7 +13,8 @@
     "build": "astro build",
     "map:build": "node scripts/map/build-map.mjs",
     "test:build": "vitest run tests/build --passWithNoTests",
-    "screenshots": "astro build && node scripts/screenshots.mjs"
+    "screenshots": "astro build && node scripts/screenshots.mjs",
+    "test:e2e": "vitest run tests/e2e"
   },
   "dependencies": {
     "astro": "^7.4.14",

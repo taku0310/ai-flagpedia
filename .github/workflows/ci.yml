@@ -59,5 +59,8 @@ jobs:
       - name: レビューCSVの形式チェック（未完了の指摘があっても失敗にしない）
         run: python3 scripts/ci/validate_reviews.py
 
+      - name: ブラウザでの検査のための Chromium（Playwright）
+        run: npx playwright install --with-deps chromium --only-shell
+
       - name: scripts/check.py（QUICK + FULL）
         run: python3 scripts/check.py
