@@ -26,7 +26,7 @@ test('トップに6大陸すべてへのリンクがある', () => {
 
 test('トップに世界地図があり、地図から6大陸へ移れる', () => {
   const top = html('index.html');
-  expect(top).toMatch(/<svg[^>]*role="img"[^>]*aria-label="世界地図"/);
+  expect(top).toMatch(/<svg[^>]*role="group"[^>]*aria-label="世界地図"/);
   for (const c of CONTINENTS) expect(top).toMatch(new RegExp(`<a[^>]*href="/ai-flagpedia/${c.id}/"[^>]*aria-label="${c.name}"`));
 });
 test('トップに大陸のボタンも6つある（地図を使わなくても選べる）', () => {

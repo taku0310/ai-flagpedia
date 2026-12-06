@@ -45,6 +45,8 @@ const pageTitle = title === 'ai-flagpedia' ? title : `${title} | ai-flagpedia`;
   h3 {
     font-weight: 900;
     line-height: 1.4;
+    /* スマホの幅で「く？」だけが次の行に残らないように */
+    text-wrap: balance;
   }
   a {
     color: var(--hi);

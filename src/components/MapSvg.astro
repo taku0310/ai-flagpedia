@@ -51,7 +51,7 @@ for (const s of model.shapes) {
 const countryHref = (code: string) => withBase(`/countries/${code.toLowerCase()}/`);
 ---
 <svg
-  role="img"
+  role={linkTo === 'none' ? 'img' : 'group'}
   aria-label={label}
   viewBox={`0 0 ${model.width} ${model.height}`}
   preserveAspectRatio="xMidYMid meet"

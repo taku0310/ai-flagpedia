@@ -225,7 +225,7 @@ git commit -m "地図: ページごとの投影と、描く形・目印の組み
     - `linkTo: 'continent'`: 同じ大陸の形を `<a href={withBase(`/${continent}/`)} aria-label={大陸名}>` の中の `<g>` にまとめる（トップ用）
     - `linkTo: 'country'`: `state === 'written'` の形と目印だけを `<a href={withBase(`/countries/${code小文字}/`)} aria-label={name}>` で包む
     - すべての形と目印に `data-code`（大文字）と `data-state` を付け、`<title>` に名前を入れる
-    - `<svg role="img" aria-label={label} viewBox=...>`
+    - `<svg role={linkTo === 'none' ? 'img' : 'group'} aria-label={label} viewBox=...>`（リンクを含む地図は `group`。`img` だと中のリンクの名前が読み上げられないことがある）
   - `writtenMap(): Promise<Map<string, string>>`（`src/lib/countries.ts` に足す。全大陸の本文がある国のコード → name）
   - CSS 変数（`tokens.css`）: `--ocean --ocean-deep --grid --hi --paper --ink --c-asia --c-europe --c-africa --c-north-america --c-south-america --c-oceania`
 
@@ -234,7 +234,7 @@ git commit -m "地図: ページごとの投影と、描く形・目印の組み
 ```ts
 test('トップに世界地図があり、地図から6大陸へ移れる', () => {
   const top = html('index.html');
-  expect(top).toMatch(/<svg[^>]*role="img"[^>]*aria-label="世界地図"/);
+  expect(top).toMatch(/<svg[^>]*role="group"[^>]*aria-label="世界地図"/);
   for (const c of CONTINENTS) expect(top).toMatch(new RegExp(`<a[^>]*href="/ai-flagpedia/${c.id}/"[^>]*aria-label="${c.name}"`));
 });
 test('トップに大陸のボタンも6つある（地図を使わなくても選べる）', () => {
@@ -264,7 +264,7 @@ Expected: FAIL（地図がない）
 Run: `npm run build && npm run test:build`
 Expected: PASS（既存の「すべての href と src が /ai-flagpedia/ で始まる」も含めて）
 
-- [ ] **Step 5: 見た目を確かめる**
+- [x] **Step 5: 見た目を確かめる**
 
 `npm run dev` を Browser ペインで開き、幅 1280 と 375 でスクリーンショットを撮る。大陸に乗せると明るくなり、名前が出ること、Tab キーで大陸を順に選べてフォーカスが見えることを確かめる。設計書の見本（教室の掛け地図）と比べて違和感があれば直す。
 
@@ -293,7 +293,7 @@ git commit -m "画面: 教室の掛け地図の配色と、トップの世界地
 
 ```ts
 test.each(CONTINENTS.map((c) => [c.id, c.name]))('%s の大陸ページに拡大地図がある', (id, name) => {
-  expect(html(`${id}/index.html`)).toMatch(new RegExp(`<svg[^>]*role="img"[^>]*aria-label="${name}の地図"`));
+  expect(html(`${id}/index.html`)).toMatch(new RegExp(`<svg[^>]*role="group"[^>]*aria-label="${name}の地図"`));
 });
 test('国のない大陸の地図には、国のページへのリンクがない', () => {
   expect(html('asia/index.html')).not.toContain('href="/ai-flagpedia/countries/');
