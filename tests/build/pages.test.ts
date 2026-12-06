@@ -51,8 +51,11 @@ describe.skipIf(countryCodes.length === 0)('国のページ', () => {
   });
 
   test('大陸ページの国が五十音順', () => {
-    const names = [...html('europe/index.html').matchAll(/data-country-name="([^"]+)"/g)].map((m) => m[1]);
-    expect(names.length).toBeGreaterThan(0);
-    expect(names).toEqual([...names].sort(new Intl.Collator('ja').compare));
+    // 国のある大陸ページをすべて調べる（どの大陸から国が入るかは決めない）
+    const lists = CONTINENTS.map((c) =>
+      [...html(`${c.id}/index.html`).matchAll(/data-country-name="([^"]+)"/g)].map((m) => m[1]),
+    ).filter((names) => names.length > 0);
+    expect(lists.length).toBeGreaterThan(0);
+    for (const names of lists) expect(names).toEqual([...names].sort(new Intl.Collator('ja').compare));
   });
 });
