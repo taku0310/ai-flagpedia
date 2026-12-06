@@ -21,6 +21,11 @@ const model = buildMap(
 );
 ---
 <Base title={country.data.name}>
+  <div class="title">
+    <h1>{country.data.name}</h1>
+    <p class="adopted">採用: {country.data.adopted}</p>
+  </div>
+
   <section class="top">
     <img
       class="flag"
@@ -30,10 +35,6 @@ const model = buildMap(
       height="320"
     />
     <MapSvg model={model} label={`${country.data.name}の場所`} linkTo="none" class="locator" />
-    <div class="title">
-      <h1>{country.data.name}</h1>
-      <p class="adopted">採用: {country.data.adopted}</p>
-    </div>
   </section>
 
   <article class="paper">
@@ -48,19 +49,27 @@ const model = buildMap(
 </Base>
 
 <style>
+  .title h1 {
+    margin: 1rem 0 0;
+    font-weight: 900;
+  }
+  .adopted {
+    margin: 0.25rem 0 0;
+  }
   .top {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.25rem;
-    align-items: center;
+    align-items: start;
+    justify-items: start;
     margin: 1rem 0 1.5rem;
   }
+  /* 枠は実際の国旗に沿わせる（比率が違う旗でも余白を出さない） */
   .flag {
-    width: 100%;
-    max-width: 30rem;
+    width: auto;
     height: auto;
-    aspect-ratio: 3 / 2;
-    object-fit: contain;
+    max-width: 100%;
+    max-height: 16rem;
     border: 2px solid rgb(255 255 255 / 0.85);
     border-radius: 0.375rem;
   }
@@ -68,17 +77,12 @@ const model = buildMap(
     max-height: 18rem;
     max-width: 30rem;
   }
-  .title h1 {
-    margin: 0;
-    font-weight: 900;
-  }
-  .adopted {
-    margin: 0.25rem 0 0;
-  }
-  /* 広い画面では旗・位置の地図・国名を横に並べる */
+  /* 広い画面では旗と位置の地図を横に並べる */
   @media (min-width: 900px) {
     .top {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: auto minmax(0, 30rem);
+      gap: 2rem;
+      align-items: center;
     }
   }
 
@@ -89,6 +93,7 @@ const model = buildMap(
     border-radius: 0.75rem;
     padding: 1.5rem 1.25rem;
     margin: 0 0 1.5rem;
+    max-width: 44em;
   }
   .paper > :global(*) {
     max-width: 40em;

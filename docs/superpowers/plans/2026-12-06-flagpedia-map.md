@@ -355,7 +355,7 @@ git commit -m "画面: 大陸ページの拡大地図と、国旗タイルとの
 **Interfaces:**
 - Consumes: `MapSvg`（`linkTo="none"`）、`buildMap({kind:'continent', continent}, {written, highlight: code})`
 
-- [ ] **Step 1: 失敗するビルド後テストを足す**（`describe.skipIf(countryCodes.length === 0)` の中）
+- [x] **Step 1: 失敗するビルド後テストを足す**（`describe.skipIf(countryCodes.length === 0)` の中）
 
 ```ts
 test('国のページに、その国を光らせた位置の地図がある', () => {
@@ -369,24 +369,24 @@ test('国のページに、その国を光らせた位置の地図がある', ()
 
 （`MapSvg.astro` で `highlighted` の形と目印に `data-highlighted` を付ける）
 
-- [ ] **Step 2: 実行して失敗を確かめる**
+- [x] **Step 2: 実行して失敗を確かめる**
 
 国が0件だとこのテストはスキップされる。Task 4 Step 5 と同じ手順でテスト用のデンマークを一時的に置いて `npm run build && npm run test:build` を実行する。
 Expected: FAIL
 
-- [ ] **Step 3: 国のページを実装する**
+- [x] **Step 3: 国のページを実装する**
 
 - 上段: 大きな国旗（白い細いふち）、位置の地図（`aria-label="<国名>の場所"`、その国を `--hi`、大陸の地図をそのまま小さく）、国名（丸ゴシック 900）と「採用: …」
 - 下段: 本文は `--paper` の面に `--ink` の文字、行の長さは 40 字前後（`max-width: 40em`）、本文 500 / 見出し 900。出典もこの面の中
 - 「← <大陸名>に戻る」
 - 幅 375 では上段を縦に積む
 
-- [ ] **Step 4: 実行して通ることを確かめ、見た目を確かめる**
+- [x] **Step 4: 実行して通ることを確かめ、見た目を確かめる**
 
 Run: `npm run build && npm run test:build`
 Expected: PASS。Browser ペインで幅 1280 と 375 のスクリーンショットを撮る。**確かめたらテスト用のファイルを消し、`git status` に残っていないことを確かめる。**
 
-- [ ] **Step 5: コミット**
+- [x] **Step 5: コミット**
 
 ```bash
 git add src tests/build
