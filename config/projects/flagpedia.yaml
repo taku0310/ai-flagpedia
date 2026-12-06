@@ -1,0 +1,32 @@
+# ai-flagpedia のプロジェクト固有設定（config/projects/example.yaml から作成）。
+project: flagpedia
+display_name: ai-flagpedia（国旗図鑑）
+
+glossary:
+  経緯: 旗がいつ、どういう出来事で採用されたか
+  デザインの意味: 色・図形・紋章がそれぞれ何を表すか
+  政治・歴史の背景: 旗の背後にある独立、革命、植民地支配、宗教、地域の連帯など
+  出典: 本文の根拠として実際に開いたページ。国ごとに1件以上
+
+inputs:
+  phase1:
+    - docs/system-concept.md
+
+constraints:
+  - 利用者は開発者本人の1人だけ
+  - 静的サイトとして GitHub Pages で公開する。サーバーと DB は持たない
+  - 本文は日本語で、出典を読んだうえで自分の言葉で書く。出典の書き写しはしない
+  - 出典のない国、3つの項目のどれかが欠けた国は、ビルド時の検査で落とす
+
+max_iterations: 5
+
+loop_guard_overrides:
+  recurrence_threshold: 2
+  new_critical_high_same_section_threshold: 3
+
+document_defaults:
+  primary_document_types:
+    - requirements_spec
+
+documents:
+  requirements-spec.md: requirements_spec

@@ -123,10 +123,10 @@ test('大陸ページの国が五十音順', ...);                       // Intl
 - Create: `.github/workflows/deploy.yml`
 
 - [x] **Step 1:** `deploy.yml` を書く: `on: push: branches: [main]` と `workflow_dispatch`。`actions/setup-node`（`.nvmrc`）、`npm ci`、`npm run build`、`actions/upload-pages-artifact@v3`（`path: dist`）、`actions/deploy-pages@v4`。`permissions: pages: write, id-token: write, contents: read`。
-- [ ] **Step 2:** ユーザーに、GitHub の Settings → Pages → Source を「GitHub Actions」にしてもらう（リポジトリの設定の変更なので、ユーザーが行う）。
-- [ ] **Step 3:** ここまでを push して PR を作り（draft）、CI の `check` が合格することを確かめる。ユーザーにマージを頼む。
-- [ ] **Step 4:** マージ後、`deploy` が成功し、`https://taku0310.github.io/ai-flagpedia/` でトップと「準備中」の大陸ページが開くことを確かめる。
-- [ ] **Step 5:** ユーザーの了解を得て `bash scripts/setup/protect_main.sh taku0310/ai-flagpedia` を実行し、`gh api repos/taku0310/ai-flagpedia/branches/main/protection` で `check` が必須になったことを確かめる。
+- [x] **Step 2:** ユーザーに、GitHub の Settings → Pages → Source を「GitHub Actions」にしてもらう（リポジトリの設定の変更なので、ユーザーが行う）。
+- [x] **Step 3:** ここまでを push して PR を作り（draft）、CI の `check` が合格することを確かめる。ユーザーにマージを頼む。
+- [x] **Step 4:** マージ後、`deploy` が成功し、`https://taku0310.github.io/ai-flagpedia/` でトップと「準備中」の大陸ページが開くことを確かめる。
+- [x] **Step 5:** ユーザーの了解を得て `bash scripts/setup/protect_main.sh taku0310/ai-flagpedia` を実行し、`gh api repos/taku0310/ai-flagpedia/branches/main/protection` で `check` が必須になったことを確かめる。
 
 ### Task 5: 北欧5か国の本文と国旗
 
@@ -138,7 +138,7 @@ test('大陸ページの国が五十音順', ...);                       // Intl
 - [x] **Step 3:** 下書きとは別のサブエージェントに照合させる。渡すもの: 国の Markdown と、出典の URL。頼むこと: 出典のページを開き、本文の主張ごとに「出典で確かめられる／出典と食い違う／出典に書いていない」を判定し、`docs/content-review/2026-12-nordic.md` に国ごとに書く。書き写しに近い箇所があれば、それも挙げる。
 - [x] **Step 4:** 食い違いと「出典に書いていない」主張がない国は、そのまま入れる。ある国だけ、該当箇所をユーザーに示して判断を仰ぎ、決まったとおりに直す。
 - [x] **Step 5:** Run: `python3 scripts/check.py`。Expected: 終了コード 0（国ページの検査がスキップされずに通る）。
-- [ ] **Step 6:** push して PR を作り、CI 合格後にユーザーにマージを頼む。マージ後、Pages で5か国のページが開くことを確かめる。
+- [x] **Step 6:** push して PR を作り、CI 合格後にユーザーにマージを頼む。マージ後、Pages で5か国のページが開くことを確かめる。
 
 ### Task 6: 台帳と、文書レビュー基盤の確認（R1）
 
@@ -146,8 +146,8 @@ test('大陸ページの国が五十音順', ...);                       // Intl
 - Modify: `docs/status/status.yaml`
 - Create: `docs/system-concept.md`、`config/projects/flagpedia.yaml`
 
-- [ ] **Step 1:** `status.yaml` をこのプロジェクトの目的とリスクの下書きに書き換え、ユーザーに確認してもらう（書き込む内容はユーザーが決める）。下書きの目的: G1「北欧5か国のページで、国旗の背景を読んで学べる」。リスク: 本文の誤り（影響 高）、出典のリンク切れ（影響 中）。
-- [ ] **Step 2:** `docs/system-concept.md` に設計書の要約（目的・利用者・主な機能・ゴールにしないこと）を半ページで書く。`config/projects/flagpedia.yaml` を `config/projects/example.yaml` から作る（`inputs.phase1: [docs/system-concept.md]`、`documents:` に `requirements-spec.md: requirements_spec`）。
-- [ ] **Step 3:** `/run-cycle requirements_spec flagpedia` を回し、BLOCKED か COMPLETED まで進める。記録すること: 止まった状態、hook に止められたコマンドと理由、スクリプトのエラー、手順書と実際の動きの食い違い。
-- [ ] **Step 4:** 記録を ai-team の「ai-team 個人開発ベース：実績と課題」に追記し、R1（ai-team の `docs/status/status.yaml`）の状態の更新をユーザーに提案する。ベースの不具合の修正はこの計画に含めない。
+- [x] **Step 1:** `status.yaml` をこのプロジェクトの目的とリスクの下書きに書き換え、ユーザーに確認してもらう（書き込む内容はユーザーが決める）。下書きの目的: G1「北欧5か国のページで、国旗の背景を読んで学べる」。リスク: 本文の誤り（影響 高）、出典のリンク切れ（影響 中）。
+- [x] **Step 2:** `docs/system-concept.md` に設計書の要約（目的・利用者・主な機能・ゴールにしないこと）を半ページで書く。`config/projects/flagpedia.yaml` を `config/projects/example.yaml` から作る（`inputs.phase1: [docs/system-concept.md]`、`documents:` に `requirements-spec.md: requirements_spec`）。
+- [x] **Step 3:** `/run-cycle requirements_spec flagpedia` を回し、BLOCKED か COMPLETED まで進める。記録すること: 止まった状態、hook に止められたコマンドと理由、スクリプトのエラー、手順書と実際の動きの食い違い。
+- [x] **Step 4:** 記録を ai-team の「ai-team 個人開発ベース：実績と課題」に追記し、R1（ai-team の `docs/status/status.yaml`）の状態の更新をユーザーに提案する。ベースの不具合の修正はこの計画に含めない。
 - [ ] **Step 5:** push して PR を作り、CI 合格後にユーザーにマージを頼む。
