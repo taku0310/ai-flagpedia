@@ -38,7 +38,8 @@ argument-hint: <document_type> <project> [document_filename]
    新規DES-IDがあれば`traceability/<project>.csv`にも反映する。
    新規作成モードでは、`config/projects/<project>.yaml`の`documents:`に
    `<document>.md: <document_type>`の1行を追記する（`/quality-gate`とダッシュボードが
-   文書種別を知るため）。
+   文書種別を知るため）。同じ行がすでにあれば追記しない。同じファイル名に別の文書種別が
+   登録されていれば、上書きせずに停止し、どちらが正しいかを利用者に確認する。
 5. `.claude/skills/version-management/SKILL.md`の手順でgitコミットする
    （`docs(design): <document> v{N}`）。
 6. 修正モードの場合、対応した`review_id`について
