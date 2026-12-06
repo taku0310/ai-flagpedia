@@ -85,19 +85,19 @@ const countryHref = (code: string) => withBase(`/countries/${code.toLowerCase()}
         item.link ? (
           <a href={countryHref(item.link.code)} data-in-map aria-label={item.link.name} class="country">
             {item.shapes.map((s) => (
-              <path d={s.d} data-code={s.code ?? undefined} data-state={s.state} class={fillClass(s)}><title>{s.name}</title></path>
+              <path d={s.d} data-code={s.code ?? undefined} data-state={s.state} data-highlighted={s.highlighted ? '' : undefined} class={fillClass(s)}><title>{s.name}</title></path>
             ))}
           </a>
         ) : (
           item.shapes.map((s) => (
-            <path d={s.d} data-code={s.code ?? undefined} data-state={s.state} class={fillClass(s)}><title>{s.name}</title></path>
+            <path d={s.d} data-code={s.code ?? undefined} data-state={s.state} data-highlighted={s.highlighted ? '' : undefined} class={fillClass(s)}><title>{s.name}</title></path>
           ))
         ),
       )}
       {model.markers.map((m) => {
         const continent = model.shapes.find((s) => s.code === m.code)?.continent ?? null;
         const dot = (
-          <circle cx={m.x} cy={m.y} r="6" data-code={m.code} data-state={m.state} class:list={['marker', fillClass({ state: m.state, continent })]}>
+          <circle cx={m.x} cy={m.y} r="6" data-code={m.code} data-state={m.state} data-highlighted={m.highlighted ? '' : undefined} class:list={['marker', fillClass({ state: m.state, continent })]}>
             <title>{m.name}</title>
           </circle>
         );
@@ -191,6 +191,11 @@ const countryHref = (code: string) => withBase(`/countries/${code.toLowerCase()}
   .map-svg a:hover .continent-name,
   .map-svg a:focus-visible .continent-name {
     opacity: 1;
+  }
+
+  /* 国のページで、その国を光らせる */
+  .map-svg [data-highlighted] {
+    fill: var(--hi);
   }
 
   /* タイルと連動して光らせる（src/scripts/map-link.ts が .is-hot を付ける） */

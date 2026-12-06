@@ -70,6 +70,14 @@ describe.skipIf(countryCodes.length === 0)('国のページ', () => {
     }
   });
 
+  test('国のページに、その国を光らせた位置の地図がある', () => {
+    for (const code of countryCodes) {
+      const page = html(`countries/${code}/index.html`);
+      expect(page, code).toMatch(/<svg[^>]*role="img"[^>]*aria-label="[^"]+の場所"/);
+      expect(page, code).toMatch(new RegExp(`data-code="${code.toUpperCase()}"[^>]*data-highlighted`));
+    }
+  });
+
   test('大陸ページの地図で押せるのは本文がある国だけで、すべての国にタイルもある', () => {
     for (const c of CONTINENTS) {
       const page = html(`${c.id}/index.html`);
