@@ -83,6 +83,11 @@ describe.skipIf(countryCodes.length === 0)('国のページ', () => {
     }
   });
 
+  test('小さな島国（フィジー）の位置の地図には、その国を囲む輪がある', () => {
+    if (!countryCodes.includes('fj')) return;
+    expect(html('countries/fj/index.html')).toMatch(/<circle[^>]*class="[^"]*locator-ring/);
+  });
+
   test('大陸ページの地図で押せるのは本文がある国だけで、すべての国にタイルもある', () => {
     for (const c of CONTINENTS) {
       const page = html(`${c.id}/index.html`);

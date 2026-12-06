@@ -96,6 +96,9 @@ const countryHref = (code: string) => withBase(`/countries/${code.toLowerCase()}
           ))
         ),
       )}
+      {model.ring && (
+        <circle cx={model.ring.x} cy={model.ring.y} r={model.ring.r} class="locator-ring" aria-hidden="true" />
+      )}
       {model.markers.map((m) => {
         const continent = model.shapes.find((s) => s.code === m.code)?.continent ?? null;
         const dot = (
@@ -198,6 +201,14 @@ const countryHref = (code: string) => withBase(`/countries/${code.toLowerCase()}
   /* 国のページで、その国を光らせる */
   .map-svg [data-highlighted] {
     fill: var(--hi);
+  }
+
+  /* 小さな国を囲む輪（位置の地図）。中の国が見えるよう塗らない */
+  .map-svg .locator-ring {
+    fill: none;
+    stroke: var(--hi);
+    stroke-width: 6;
+    pointer-events: none;
   }
 
   /* タイルと連動して光らせる（src/scripts/map-link.ts が .is-hot を付ける） */

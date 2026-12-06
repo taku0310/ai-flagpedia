@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { CONTINENTS } from '../../src/lib/continents';
-import { buildMap, compactPath, projectedCentroid, type MapModel, type MapView } from '../../src/lib/map/build';
+import { buildMap, compactPath, LOCATOR_RING_MAX_AREA, LOCATOR_RING_MIN_R, projectedCentroid, type MapModel, type MapView } from '../../src/lib/map/build';
 import { loadMapCountries } from '../../src/lib/map/data';
 
 const written = new Map([['DK', 'デンマーク']]);
@@ -34,6 +34,22 @@ test('名前: 本文がある国は Markdown の name、ない国は地図デー
 test('highlight の国だけ highlighted', () => {
   const m = buildMap({ kind: 'continent', continent: 'europe' }, { written, highlight: 'DK' });
   expect(m.shapes.filter((s) => s.highlighted).map((s) => s.code)).toEqual(['DK']);
+});
+test('位置の地図の輪: 小さな国を highlight すると、その国を囲む輪が付く', () => {
+  const view: MapView = { kind: 'continent', continent: 'oceania' };
+  for (const code of ['FJ', 'TO']) {
+    const m = buildMap(view, { written, highlight: code });
+    const [cx, cy] = centroidIn(view, m, code);
+    expect(m.ring, code).toBeDefined();
+    expect(Math.hypot(m.ring!.x - cx, m.ring!.y - cy), code).toBeLessThan(1);
+    expect(m.ring!.r, code).toBeGreaterThanOrEqual(LOCATOR_RING_MIN_R);
+  }
+});
+test('位置の地図の輪: 大きな国や highlight なしでは付かない', () => {
+  const view: MapView = { kind: 'continent', continent: 'oceania' };
+  expect(buildMap(view, { written, highlight: 'AU' }).ring).toBeUndefined();
+  expect(buildMap(view, { written }).ring).toBeUndefined();
+  expect(LOCATOR_RING_MAX_AREA).toBeGreaterThan(0);
 });
 test('小さな加盟国には目印が付く', () => {
   const eu = buildMap({ kind: 'continent', continent: 'europe' }, { written });

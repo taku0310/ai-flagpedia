@@ -45,10 +45,20 @@ export type MapModel = {
   graticule: string;
   shapes: MapShape[];
   markers: MapMarker[];
+  /** 国のページの位置の地図で、小さな国を囲む輪（highlight の国が小さいときだけ） */
+  ring?: { x: number; y: number; r: number };
 };
 
 /** 投影後の面積（px²）がこれ未満の加盟国に目印を付ける（大陸の地図だけ） */
 export const MARKER_MAX_AREA = 30;
+
+/**
+ * 位置の地図の輪: highlight の国の投影後の面積（px²）がこれ未満なら、輪で囲む。
+ * 位置の地図は幅 1000 を 30rem 以下で表示するので、この大きさの国は画面では十数 px 以下の点になる
+ */
+export const LOCATOR_RING_MAX_AREA = 3000;
+/** 輪の半径の下限（地図の座標で。画面ではおよそ 10px 以上になる） */
+export const LOCATOR_RING_MIN_R = 40;
 
 /** 世界地図で省く、投影後の面積（px²）がこれ未満の多角形の部分 */
 export const WORLD_MIN_PART_AREA = 2;
@@ -212,9 +222,23 @@ export function buildMap(
     }
   }
 
+  let ring: MapModel['ring'];
+  const target = !world && opts.highlight ? mapCountryByCode(opts.highlight) : undefined;
+  if (target && target.continent === (view.kind === 'continent' ? view.continent : null)) {
+    const f = feature(target.geometry);
+    if (areaPath.area(f) < LOCATOR_RING_MAX_AREA) {
+      const marker = markers.find((m) => m.code === opts.highlight);
+      const [x, y] = marker ? [marker.x, marker.y] : projectedCentroid(view, target.code!);
+      const [[x0, y0], [x1, y1]] = areaPath.bounds(f);
+      const r = Math.max(LOCATOR_RING_MIN_R, Math.hypot(x1 - x0, y1 - y0) / 2 + 12);
+      ring = { x: round1(x), y: round1(y), r: round1(r) };
+    }
+  }
+
   return {
     width,
     height,
+    ring,
     graticule: path(world ? geoGraticule().step([30, 30])() : geoGraticule10()) ?? '',
     shapes,
     markers,
