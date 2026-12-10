@@ -23,5 +23,25 @@
 | no.svg | [Flag of Norway.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg) | パブリックドメイン | 2026-12-06 |
 | fi.svg | [Flag of Finland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Finland.svg) | パブリックドメイン | 2026-12-06 |
 | is.svg | [Flag of Iceland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Iceland.svg) | パブリックドメイン | 2026-12-06 |
+| de.svg | [Flag of Germany.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Germany.svg) | パブリックドメイン | 2026-12-10 |
+| fr.svg | [Flag of France.svg](https://commons.wikimedia.org/wiki/File:Flag_of_France.svg) | パブリックドメイン | 2026-12-10 |
+| nl.svg | [Flag of the Netherlands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Netherlands.svg) | パブリックドメイン | 2026-12-10 |
+| be.svg | [Flag of Belgium.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Belgium.svg) | パブリックドメイン | 2026-12-10 |
+| lu.svg | [Flag of Luxembourg.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Luxembourg.svg) | パブリックドメイン | 2026-12-10 |
+| ch.svg | [Flag of Switzerland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Switzerland.svg) | パブリックドメイン | 2026-12-10 |
+| at.svg | [Flag of Austria.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Austria.svg) | パブリックドメイン | 2026-12-10 |
+| li.svg | [Flag of Liechtenstein.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Liechtenstein.svg) | パブリックドメイン | 2026-12-10 |
+| mc.svg | [Flag of Monaco.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Monaco.svg) | パブリックドメイン | 2026-12-10 |
+| gb.svg | [Flag of the United Kingdom (1-2).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_%281-2%29.svg) | パブリックドメイン | 2026-12-10 |
+| ie.svg | [Flag of Ireland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Ireland.svg) | パブリックドメイン | 2026-12-10 |
+| ee.svg | [Flag of Estonia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Estonia.svg) | パブリックドメイン | 2026-12-10 |
+| lv.svg | [Flag of Latvia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Latvia.svg) | パブリックドメイン | 2026-12-10 |
+| lt.svg | [Flag of Lithuania.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Lithuania.svg) | パブリックドメイン | 2026-12-10 |
+| es.svg | [Flag of Spain.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Spain.svg) | パブリックドメイン | 2026-12-10 |
+| pt.svg | [Flag of Portugal.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal.svg) | パブリックドメイン | 2026-12-10 |
+| it.svg | [Flag of Italy.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Italy.svg) | パブリックドメイン | 2026-12-10 |
+| sm.svg | [Flag of San Marino.svg](https://commons.wikimedia.org/wiki/File:Flag_of_San_Marino.svg) | パブリックドメイン | 2026-12-10 |
+| mt.svg | [Flag of Malta.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Malta.svg) | パブリックドメイン | 2026-12-10 |
+| ad.svg | [Flag of Andorra.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Andorra.svg) | パブリックドメイン | 2026-12-10 |
 
 サモア（ws）とパラオ（pw）以外のファイル（北欧5か国を含む）には、Commons で「insignia」（国の記章で、使い方が法律で制限されることがある）の注意書きが付いている。著作権の制限ではない。

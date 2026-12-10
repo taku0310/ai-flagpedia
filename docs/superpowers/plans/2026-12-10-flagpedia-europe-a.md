@@ -40,10 +40,10 @@
 - Create: `public/flags/{de,fr,nl,be,lu,ch,at,li,mc,gb,ie,ee,lv,lt,es,pt,it,sm,mt,ad}.svg`
 - Modify: `public/flags/SOURCES.md`
 
-- [ ] **Step 1:** 20か国それぞれの Commons のファイルページ（`File:Flag of <国>.svg`）を Commons の API で調べ、`LicenseShortName` とファイルのサイズを一覧にする。
-- [ ] **Step 2:** 一覧（ファイル名・取得元・利用条件・サイズ・合計）をユーザーに示して、ダウンロードの許可を取る。**許可が出るまで次に進まない。**
-- [ ] **Step 3:** 許可のあとで `public/flags/` に置き、`SOURCES.md` の表に20行を足す（取り込んだ日 2026-12-10）。
-- [ ] **Step 4:** Run: `npm test`。Expected: 通る（国のファイルがまだないので画像の検査は増えない。SVG が壊れていないことは Task 4 の e2e で見る）。
+- [x] **Step 1:** 20か国それぞれの Commons のファイルページ（`File:Flag of <国>.svg`）を Commons の API で調べ、`LicenseShortName` とファイルのサイズを一覧にする。（イギリスは `Flag of the United Kingdom.svg` が 3:5 の版に転送されるので、公式の比率 1:2 の `Flag of the United Kingdom (1-2).svg` を使う）
+- [x] **Step 2:** 一覧（ファイル名・取得元・利用条件・サイズ・合計）をユーザーに示して、ダウンロードの許可を取る。**許可が出るまで次に進まない。**
+- [x] **Step 3:** 許可のあとで `public/flags/` に置き、`SOURCES.md` の表に20行を足す（取り込んだ日 2026-12-10）。
+- [x] **Step 4:** Run: `npm test`。Expected: 通る（国のファイルがまだないので画像の検査は増えない。SVG が壊れていないことは Task 4 の e2e で見る）。
 
 ### Task 2: 本文を下書きし、別のエージェントが照合する
 
