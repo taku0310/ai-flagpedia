@@ -36,7 +36,7 @@
 - Create: `public/flags/{gr,al,ba,hr,me,mk,rs,si,by,bg,cz,hu,md,pl,ro,ru,sk,ua}.svg`
 - Modify: `public/flags/SOURCES.md`
 
-- [ ] **Step 1:** 18か国の Commons のファイル（`File:Flag of <国>.svg`）を API で調べ、`LicenseShortName`、サイズ、縦横比、転送先を一覧にする。転送先が公式と違う比率の版なら、公式の比率の版に替える（A のイギリスと同じ）。
+- [x] **Step 1:** 18か国の Commons のファイル（`File:Flag of <国>.svg`）を API で調べ、`LicenseShortName`、サイズ、縦横比、転送先を一覧にする。転送先が公式と違う比率の版なら、公式の比率の版に替える（A のイギリスと同じ）。
 - [ ] **Step 2:** 一覧（ファイル名・取得元・利用条件・サイズ・合計）をユーザーに示して、ダウンロードの許可を取る。**許可が出るまで次に進まない。**
 - [ ] **Step 3:** 許可のあとで取り込み、サイズが API と一致すること、`<script>` などが入っていないことを確かめて `public/flags/` に置く。`SOURCES.md` に18行を足す。
 - [ ] **Step 4:** Run: `npm test`。Expected: 通る。
