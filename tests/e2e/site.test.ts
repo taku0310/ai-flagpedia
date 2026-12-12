@@ -55,6 +55,18 @@ afterAll(async () => {
 });
 
 const url = (p: string) => `${ORIGIN}${BASE}${p}`;
+// Google Fonts（外部）は止めて空の CSS を返す。日本語のフォントは文字ごとに細かく分かれて配信されるため、
+// ページの文字が増えると外部へのリクエストが何十件も続き、networkidle まで外部の回線の速さ次第で長く待たされる。
+// この検査で確かめたいのは自分のサイトのエラー・リンク・画像なので、フォントの見た目は問わない
+const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
+async function newContext(options: Parameters<Browser['newContext']>[0] = {}) {
+  const context = await browser.newContext(options);
+  await context.route(FONTS, (r) => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+  return context;
+}
+async function newPage(options: Parameters<Browser['newContext']>[0] = {}) {
+  return (await newContext(options)).newPage();
+}
 const hotCodes = (page: Page) =>
   page.evaluate(() => [...new Set([...document.querySelectorAll<HTMLElement>('.is-hot')].map((e) => e.dataset.code))]);
 
@@ -63,7 +75,7 @@ describe.each([
   { width: 375, height: 812 },
 ])('全ページ（幅 $width）', (viewport) => {
   test('JS のエラー・4xx/5xx・読めない画像・横のはみ出しがない。内部リンクはすべて base 付きで開ける', async () => {
-    const context = await browser.newContext({ viewport });
+    const context = await newContext({ viewport });
     const page = await context.newPage();
     const problems: string[] = [];
     const links = new Set<string>();
@@ -101,7 +113,7 @@ describe.each([
 
 describe('トップ', () => {
   test('地図の大陸に乗せると大陸名が出て、押すと大陸ページへ移る', async () => {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const page = await newPage({ viewport: { width: 1280, height: 800 } });
     await page.goto(url('/'));
     const europe = page.locator('svg a[aria-label="ヨーロッパ"]');
     // ドイツの真ん中を使う（フランスは仏領ギアナまで含み、枠の真ん中が海になる）
@@ -118,7 +130,7 @@ describe('トップ', () => {
     const code = countries.find((c) => mapCountryByCode(c.toUpperCase())?.continent);
     if (!code) return;
     const continent = mapCountryByCode(code.toUpperCase())!.continent!;
-    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const page = await newPage({ viewport: { width: 1280, height: 800 } });
     await page.goto(url('/'));
     const tabTo = async (suffix: string) => {
       for (let i = 0; i < 80; i++) {
@@ -137,7 +149,7 @@ describe('トップ', () => {
 
 describe('大陸ページ', () => {
   test.skipIf(!has('to') || !has('au'))('オセアニア: タイル ↔ 地図の連動、灰色の形、目印、戻る', async () => {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const page = await newPage({ viewport: { width: 1280, height: 800 } });
     await page.goto(url('/oceania/'));
 
     // タイルに乗せると、地図のその国だけが黄色になる
@@ -189,7 +201,7 @@ describe('大陸ページ', () => {
   });
 
   test('本文がない国は地図で押せない', async () => {
-    const page = await browser.newPage();
+    const page = await newPage();
     await page.goto(url('/europe/'));
     const pending = await page.locator('svg [data-state="pending"]').count();
     const pendingInLink = await page.locator('svg a [data-state="pending"]').count();
@@ -199,7 +211,7 @@ describe('大陸ページ', () => {
   });
 
   test('動きを減らす設定では、地図とタイルのアニメーションが止まる', async () => {
-    const context = await browser.newContext({ reducedMotion: 'reduce' });
+    const context = await newContext({ reducedMotion: 'reduce' });
     const page = await context.newPage();
     await page.goto(url('/oceania/'));
     const moving = await page.evaluate(() =>
@@ -214,7 +226,7 @@ describe('大陸ページ', () => {
 
 describe.each([1280, 375])('国のページ（幅 %i）', (width) => {
   test('国名が先頭・国旗が見える大きさ・位置の地図でその国が黄色・小さな国だけ輪で囲む', async () => {
-    const page = await browser.newPage({ viewport: { width, height: 800 } });
+    const page = await newPage({ viewport: { width, height: 800 } });
     const problems: string[] = [];
     for (const c of countries) {
       const country = mapCountryByCode(c.toUpperCase());
