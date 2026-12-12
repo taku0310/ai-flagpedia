@@ -67,7 +67,7 @@
 
 ### Task 4: 全体の検査と見た目の確認
 
-- [ ] **Step 1:** Run: `python3 scripts/check.py`。Expected: 終了コード 0（ビルド後の検査が大陸ページの五十音順・地図のリンクを、e2e が20か国の国のページを確かめる）。
-- [ ] **Step 2:** Run: `npm run screenshots -- /europe/ /countries/mc/ /countries/fr/ /countries/ch/ /countries/gb/`。Review Focus の 1〜3 を目で見る。見た目に問題があれば、この計画の外の直しとしてユーザーに示す。
+- [x] **Step 1:** Run: `python3 scripts/check.py`。Expected: 終了コード 0（ビルド後の検査が大陸ページの五十音順・地図のリンクを、e2e が20か国の国のページを確かめる）。
+- [x] **Step 2:** Run: `npm run screenshots -- /europe/ /countries/mc/ /countries/fr/ /countries/ch/ /countries/gb/`。Review Focus の 1〜3 を目で見る。見た目に問題があれば、この計画の外の直しとしてユーザーに示す。
 - [ ] **Step 3:** スクリーンショットをユーザーに送り、見た目を確認してもらう。
 - [ ] **Step 4:** push して PR（draft）を作り、CI が通ったらユーザーにマージを頼む。
