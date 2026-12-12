@@ -62,9 +62,9 @@
 **Files:**
 - Modify: `tests/e2e/site.test.ts`（「本文がない国は地図で押せない」）
 
-- [ ] **Step 1:** Run: `npm run build && npx vitest run tests/e2e -t "本文がない国"`。Expected: FAIL（`/europe/` に pending がなく `pending > 0` で落ちる）。
-- [ ] **Step 2:** 検査を、`buildMap({ kind: 'continent', continent })` の形に `pending` があるいちばん最初の大陸のページで確かめるように直す。そういう大陸がなければ（全部そろったら）スキップする。
-- [ ] **Step 3:** Run: 同じコマンド。Expected: PASS。
+- [x] **Step 1:** Run: `npm run build && npx vitest run tests/e2e -t "本文がない国"`。Expected: FAIL（`/europe/` に pending がなく `pending > 0` で落ちる）。
+- [x] **Step 2:** 検査を、`buildMap({ kind: 'continent', continent })` の形に `pending` があるいちばん最初の大陸のページで確かめるように直す。そういう大陸がなければ（全部そろったら）スキップする。
+- [x] **Step 3:** Run: 同じコマンド。Expected: PASS。
 
 ### Task 5: 全体の検査と見た目の確認
 
