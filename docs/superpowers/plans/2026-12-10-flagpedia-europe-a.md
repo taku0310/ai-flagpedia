@@ -62,8 +62,8 @@
 - Move: `docs/content-drafts/europe/<code>.md` → `src/content/countries/<code>.md`（20件）
 - Modify: `docs/content-review/2026-12-europe-a.md`（確認の状態）
 
-- [ ] **Step 1:** ユーザーが確認した国を `src/content/countries/` に移す（`git mv`）。照合の文書の状態を「確認済み（日付）」にする。
-- [ ] **Step 2:** Run: `npm test`。Expected: PASS（`content.test.ts` が20か国の必須項目・画像・地図データとの `code` と `continent` の一致を確かめる）。
+- [x] **Step 1:** ユーザーが確認した国を `src/content/countries/` に移す（`git mv`）。照合の文書の状態を「確認済み（日付）」にする。
+- [x] **Step 2:** Run: `npm test`。Expected: PASS（`content.test.ts` が20か国の必須項目・画像・地図データとの `code` と `continent` の一致を確かめる）。
 
 ### Task 4: 全体の検査と見た目の確認
 
