@@ -50,12 +50,12 @@
 - [x] **Step 2:** Run: `npx vitest run tests/unit/drafts.test.ts`。Expected: PASS。
 - [x] **Step 3:** 1回目の照合。下書きとは別の4つのエージェントが、違う組み合わせで照合する。指摘は下書きの係が直す。
 - [x] **Step 4:** 2回目の照合。1回目とも下書きとも違う組み合わせの4つのエージェントが、1回目の結果を見ずに照合する。指摘は下書きの係が直す。
-- [ ] **Step 5:** 結果を `docs/content-review/2026-12-europe-b.md` にまとめ、ユーザーが判断すべき点（制定日が出典で分かれる国など）を示す。**ユーザーが判断するまで次に進まない。**
+- [x] **Step 5:** 結果を `docs/content-review/2026-12-europe-b.md` にまとめ、ユーザーが判断すべき点（制定日が出典で分かれる国など）を示す。**ユーザーが判断するまで次に進まない。**
 
 ### Task 3: サイトに載せる
 
-- [ ] **Step 1:** ユーザーが確認した国を `src/content/countries/` に移し（`git mv`）、照合の文書の状態を「確認済み（日付）」にする。
-- [ ] **Step 2:** Run: `npm test`。Expected: PASS（57か国）。
+- [x] **Step 1:** ユーザーが確認した国を `src/content/countries/` に移し（`git mv`）、照合の文書の状態を「確認済み（日付）」にする。
+- [x] **Step 2:** Run: `npm test`。Expected: PASS（57か国）。
 
 ### Task 4: 「準備中」の国がないヨーロッパに合わせて e2e を直す
 
