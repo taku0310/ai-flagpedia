@@ -2,27 +2,45 @@
 # 値の中に # を書かない（コメントとして消える）。
 # 複製したら、下の project / goals / risks をそのプロジェクトのものに書き換える。
 project: ai-flagpedia
-updated: 2026-12-06
+updated: 2026-12-10
 goals:
   - id: G1
     title: 北欧5か国のページで、国旗の背景を読んで学べる
+  - id: G2
+    title: ヨーロッパの残り38か国（A 20か国、B 18か国）のページで、国旗の背景を読んで学べる
 risks:
   - id: R1
-    goal: G1
+    goal: G2
     title: 本文に誤りがあり、間違ったまま覚えてしまうおそれ
     impact: 高
     likelihood: 中
-    countermeasure: 下書きとは別のエージェントが出典と照合し、食い違いのある国はユーザーが読んで判断する
+    countermeasure: 下書きとは別のエージェントが出典と照合し、食い違いのある国はユーザーが読んで判断する。照合のあとで直した文も、もう一度照合する
     status: 対策中
-    updated: 2026-12-06
+    updated: 2026-12-10
   - id: R2
-    goal: G1
+    goal: G2
     title: 出典のリンクが切れて、本文を確かめられなくなるおそれ
     impact: 中
     likelihood: 低
     countermeasure: まだない
     status: 監視中
-    updated: 2026-12-06
+    updated: 2026-12-10
+  - id: R3
+    goal: G2
+    title: 出典の書き写しに近い文が本文に残り、自分の言葉で書いた本文にならないおそれ
+    impact: 中
+    likelihood: 高
+    countermeasure: 照合で書き写しに近い箇所を挙げてもらい、書き直す
+    status: 対策中
+    updated: 2026-12-10
+  - id: R4
+    goal: G2
+    title: 出典が Wikipedia の日本語版と英語版に限られ、制定日などの説が分かれたときに決めきれないおそれ
+    impact: 中
+    likelihood: 高
+    countermeasure: 本文に両方の説を書き、どちらを先に書くかはユーザーが決める
+    status: 対策中
+    updated: 2026-12-10
 
 # 記入例
 #
