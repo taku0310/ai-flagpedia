@@ -70,5 +70,5 @@
 
 - [x] **Step 1:** Run: `python3 scripts/check.py`。Expected: 終了コード 0。
 - [x] **Step 2:** Run: `npm run screenshots -- /europe/ /countries/ru/ /countries/me/ /countries/rs/`。Review Focus の 2〜4 を目で見る。
-- [ ] **Step 3:** スクリーンショットをユーザーに送り、見た目を確認してもらう。
+- [x] **Step 3:** スクリーンショットをユーザーに送り、見た目を確認してもらう。
 - [ ] **Step 4:** push して PR（draft）を作り、CI が通ったらユーザーにマージを頼む。
