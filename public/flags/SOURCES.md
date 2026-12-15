@@ -43,5 +43,23 @@
 | sm.svg | [Flag of San Marino.svg](https://commons.wikimedia.org/wiki/File:Flag_of_San_Marino.svg) | パブリックドメイン | 2026-12-10 |
 | mt.svg | [Flag of Malta.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Malta.svg) | パブリックドメイン | 2026-12-10 |
 | ad.svg | [Flag of Andorra.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Andorra.svg) | パブリックドメイン | 2026-12-10 |
+| gr.svg | [Flag of Greece.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Greece.svg) | パブリックドメイン | 2026-12-13 |
+| al.svg | [Flag of Albania.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Albania.svg) | パブリックドメイン | 2026-12-13 |
+| ba.svg | [Flag of Bosnia and Herzegovina.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Bosnia_and_Herzegovina.svg) | パブリックドメイン | 2026-12-13 |
+| hr.svg | [Flag of Croatia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Croatia.svg) | パブリックドメイン | 2026-12-13 |
+| me.svg | [Flag of Montenegro.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Montenegro.svg) | パブリックドメイン | 2026-12-13 |
+| mk.svg | [Flag of North Macedonia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_North_Macedonia.svg) | パブリックドメイン | 2026-12-13 |
+| rs.svg | [Flag of Serbia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Serbia.svg) | パブリックドメイン | 2026-12-13 |
+| si.svg | [Flag of Slovenia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Slovenia.svg) | パブリックドメイン | 2026-12-13 |
+| by.svg | [Flag of Belarus.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Belarus.svg) | パブリックドメイン | 2026-12-13 |
+| bg.svg | [Flag of Bulgaria.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Bulgaria.svg) | パブリックドメイン | 2026-12-13 |
+| cz.svg | [Flag of the Czech Republic.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Czech_Republic.svg) | パブリックドメイン | 2026-12-13 |
+| hu.svg | [Flag of Hungary.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Hungary.svg) | パブリックドメイン | 2026-12-13 |
+| md.svg | [Flag of Moldova.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Moldova.svg) | パブリックドメイン | 2026-12-13 |
+| pl.svg | [Flag of Poland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Poland.svg) | パブリックドメイン | 2026-12-13 |
+| ro.svg | [Flag of Romania.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Romania.svg) | パブリックドメイン | 2026-12-13 |
+| ru.svg | [Flag of Russia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Russia.svg) | パブリックドメイン | 2026-12-13 |
+| sk.svg | [Flag of Slovakia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Slovakia.svg) | パブリックドメイン | 2026-12-13 |
+| ua.svg | [Flag of Ukraine.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Ukraine.svg) | パブリックドメイン | 2026-12-13 |
 
-サモア（ws）とパラオ（pw）以外のファイル（北欧5か国を含む）には、Commons で「insignia」（国の記章で、使い方が法律で制限されることがある）の注意書きが付いている。著作権の制限ではない。
+サモア（ws）とパラオ（pw）とチェコ（cz）以外のファイル（北欧5か国を含む）には、Commons で「insignia」（国の記章で、使い方が法律で制限されることがある）の注意書きが付いている。チェコ（cz）には「communist」（共産主義の象徴の使い方を法律で制限している国がある）の注意書きが付いている。どちらも著作権の制限ではない。
