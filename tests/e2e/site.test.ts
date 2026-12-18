@@ -71,6 +71,9 @@ async function newPage(options: Parameters<Browser['newContext']>[0] = {}) {
 const hotCodes = (page: Page) =>
   page.evaluate(() => [...new Set([...document.querySelectorAll<HTMLElement>('.is-hot')].map((e) => e.dataset.code))]);
 
+// 全ページを回る検査は、国が増えるほど長くなる。1ページ2秒を目安にし、最低でもほかの検査と同じ 120 秒
+const ALL_PAGES_TIMEOUT = Math.max(120_000, allPages.length * 2_000);
+
 describe.each([
   { width: 1280, height: 800 },
   { width: 375, height: 812 },
@@ -109,7 +112,7 @@ describe.each([
     }
     await context.close();
     expect(problems).toEqual([]);
-  });
+  }, ALL_PAGES_TIMEOUT);
 });
 
 describe('トップ', () => {
