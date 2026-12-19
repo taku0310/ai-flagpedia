@@ -7,6 +7,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { chromium, type Browser, type Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest';
+import { CONTINENTS } from '../../src/lib/continents';
 import { buildMap } from '../../src/lib/map/build';
 import { mapCountryByCode } from '../../src/lib/map/data';
 
@@ -70,6 +71,9 @@ async function newPage(options: Parameters<Browser['newContext']>[0] = {}) {
 const hotCodes = (page: Page) =>
   page.evaluate(() => [...new Set([...document.querySelectorAll<HTMLElement>('.is-hot')].map((e) => e.dataset.code))]);
 
+// 全ページを回る検査は、国が増えるほど長くなる。1ページ2秒を目安にし、最低でもほかの検査と同じ 120 秒
+const ALL_PAGES_TIMEOUT = Math.max(120_000, allPages.length * 2_000);
+
 describe.each([
   { width: 1280, height: 800 },
   { width: 375, height: 812 },
@@ -108,7 +112,7 @@ describe.each([
     }
     await context.close();
     expect(problems).toEqual([]);
-  });
+  }, ALL_PAGES_TIMEOUT);
 });
 
 describe('トップ', () => {
@@ -200,9 +204,15 @@ describe('大陸ページ', () => {
     await page.close();
   });
 
-  test('本文がない国は地図で押せない', async () => {
+  // 本文がない国が残っている大陸のページで確かめる（大陸ごとに国がそろうと、その大陸には pending がなくなる）
+  const pendingContinent = CONTINENTS.map((c) => c.id).find((continent) =>
+    buildMap({ kind: 'continent', continent }, { written: new Map(countries.map((c) => [c.toUpperCase(), c])) }).shapes.some(
+      (s) => s.state === 'pending',
+    ),
+  );
+  test.skipIf(!pendingContinent)('本文がない国は地図で押せない', async () => {
     const page = await newPage();
-    await page.goto(url('/europe/'));
+    await page.goto(url(`/${pendingContinent}/`));
     const pending = await page.locator('svg [data-state="pending"]').count();
     const pendingInLink = await page.locator('svg a [data-state="pending"]').count();
     expect(pending).toBeGreaterThan(0);
