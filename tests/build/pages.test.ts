@@ -42,16 +42,14 @@ test('すべての HTML が 150KB 以下', () => {
   expect(heavy).toEqual([]);
 });
 
-test('国のない大陸は「準備中」と出る', () => {
-  // 第1段階はヨーロッパだけ。アジアには国がない
-  expect(html('asia/index.html')).toContain('準備中');
+test.each(CONTINENTS.map((c) => [c.id]))('%s: 国のページへのリンクがないときだけ「準備中」と出る', (id) => {
+  // 国が増えると「国のない大陸」はなくなるので、大陸を決め打ちしない
+  const page = html(`${id}/index.html`);
+  expect(page.includes('準備中')).toBe(!page.includes('href="/ai-flagpedia/countries/'));
 });
 
 test.each(CONTINENTS.map((c) => [c.id, c.name]))('%s の大陸ページに拡大地図がある', (id, name) => {
   expect(html(`${id}/index.html`)).toMatch(new RegExp(`<svg[^>]*role="group"[^>]*aria-label="${name}の地図"`));
-});
-test('国のない大陸の地図には、国のページへのリンクがない', () => {
-  expect(html('asia/index.html')).not.toContain('href="/ai-flagpedia/countries/');
 });
 
 test('すべての href と src が /ai-flagpedia/ で始まる（外部リンクとページ内リンクを除く）', () => {
