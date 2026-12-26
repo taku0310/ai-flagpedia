@@ -1,5 +1,6 @@
 ---
 name: 中央アフリカ共和国
+kana: チュウオウアフリカキョウワコク
 code: CF
 continent: africa
 adopted: 1958年12月1日

@@ -114,6 +114,25 @@ describe.skipIf(countryCodes.length === 0)('国のページ', () => {
       [...html(`${c.id}/index.html`).matchAll(/data-country-name="([^"]+)"/g)].map((m) => m[1]),
     ).filter((names) => names.length > 0);
     expect(lists.length).toBeGreaterThan(0);
-    for (const names of lists) expect(names).toEqual([...names].sort(new Intl.Collator('ja').compare));
+    // カタカナだけの国名どうしは、照合器の順と同じになる
+    const katakana = /^[ァ-ヶー・]+$/;
+    for (const names of lists) {
+      const kana = names.filter((n) => katakana.test(n));
+      expect(kana).toEqual([...kana].sort(new Intl.Collator('ja').compare));
+    }
+  });
+
+  test.each([
+    ['asia', 'トルコ', '日本', 'ネパール'],
+    ['asia', 'タイ', '大韓民国', 'タジキスタン'],
+    ['africa', 'マリ共和国', '南アフリカ共和国', 'モーリシャス'],
+    ['africa', 'セーシェル', '赤道ギニア', 'セネガル'],
+    ['europe', 'オランダ', '北マケドニア', 'キプロス'],
+  ])('%s: 漢字の国名も読みで並ぶ（%s < %s < %s）', (id, before, name, after) => {
+    const names = [...html(`${id}/index.html`).matchAll(/data-country-name="([^"]+)"/g)].map((m) => m[1]);
+    const i = names.indexOf(name);
+    expect(i, name).toBeGreaterThan(-1);
+    if (names.includes(before)) expect(names.indexOf(before)).toBeLessThan(i);
+    if (names.includes(after)) expect(names.indexOf(after)).toBeGreaterThan(i);
   });
 });
