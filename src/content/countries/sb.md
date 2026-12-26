@@ -1,5 +1,6 @@
 ---
 name: ソロモン諸島
+kana: ソロモンショトウ
 code: SB
 continent: oceania
 adopted: 1977年11月8日

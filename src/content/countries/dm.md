@@ -1,5 +1,6 @@
 ---
 name: ドミニカ国
+kana: ドミニカコク
 code: DM
 continent: north-america
 adopted: 1978年11月3日（その後の小さな変更は、日本語版は1981年と1988年、英語版は1981年・1988年・1990年）

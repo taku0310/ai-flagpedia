@@ -1,5 +1,6 @@
 ---
 name: マーシャル諸島
+kana: マーシャルショトウ
 code: MH
 continent: oceania
 adopted: 1979年5月1日（自治の開始とともに採用）

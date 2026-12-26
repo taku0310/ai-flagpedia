@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { CONTINENTS } from '../../src/lib/continents';
+import { UN_MEMBERS } from '../../src/lib/un-members';
 
 const dist = (p = '') => fileURLToPath(new URL(`../../dist/${p}`, import.meta.url));
 const html = (p: string) => readFileSync(dist(p), 'utf-8');
@@ -42,16 +43,20 @@ test('すべての HTML が 150KB 以下', () => {
   expect(heavy).toEqual([]);
 });
 
-test('国のない大陸は「準備中」と出る', () => {
-  // 第1段階はヨーロッパだけ。アジアには国がない
-  expect(html('asia/index.html')).toContain('準備中');
+test.each(CONTINENTS.map((c) => [c.id]))('%s: 国のページへのリンクがないときだけ「準備中」と出る', (id) => {
+  // 国が増えると「国のない大陸」はなくなるので、大陸を決め打ちしない
+  const page = html(`${id}/index.html`);
+  expect(page.includes('準備中')).toBe(!page.includes('href="/ai-flagpedia/countries/'));
 });
 
 test.each(CONTINENTS.map((c) => [c.id, c.name]))('%s の大陸ページに拡大地図がある', (id, name) => {
   expect(html(`${id}/index.html`)).toMatch(new RegExp(`<svg[^>]*role="group"[^>]*aria-label="${name}の地図"`));
 });
-test('国のない大陸の地図には、国のページへのリンクがない', () => {
-  expect(html('asia/index.html')).not.toContain('href="/ai-flagpedia/countries/');
+
+test('国連加盟国193か国すべてに国のページがある', () => {
+  expect(UN_MEMBERS).toHaveLength(193);
+  const missing = UN_MEMBERS.filter((code) => !existsSync(dist(`countries/${code.toLowerCase()}/index.html`)));
+  expect(missing).toEqual([]);
 });
 
 test('すべての href と src が /ai-flagpedia/ で始まる（外部リンクとページ内リンクを除く）', () => {
@@ -116,6 +121,26 @@ describe.skipIf(countryCodes.length === 0)('国のページ', () => {
       [...html(`${c.id}/index.html`).matchAll(/data-country-name="([^"]+)"/g)].map((m) => m[1]),
     ).filter((names) => names.length > 0);
     expect(lists.length).toBeGreaterThan(0);
-    for (const names of lists) expect(names).toEqual([...names].sort(new Intl.Collator('ja').compare));
+    // カタカナだけの国名どうしは、照合器の順と同じになる
+    const katakana = /^[ァ-ヶー・]+$/;
+    for (const names of lists) {
+      const kana = names.filter((n) => katakana.test(n));
+      expect(kana).toEqual([...kana].sort(new Intl.Collator('ja').compare));
+    }
+  });
+
+  test.each([
+    ['asia', 'トルコ', '日本', 'ネパール'],
+    ['asia', 'タイ王国', '大韓民国', 'タジキスタン'],
+    ['africa', 'マリ共和国', '南アフリカ共和国', 'モーリシャス'],
+    ['africa', 'セーシェル', '赤道ギニア', 'セネガル'],
+    ['europe', 'オランダ', '北マケドニア', 'ギリシャ'],
+  ])('%s: 漢字の国名も読みで並ぶ（%s < %s < %s）', (id, before, name, after) => {
+    const names = [...html(`${id}/index.html`).matchAll(/data-country-name="([^"]+)"/g)].map((m) => m[1]);
+    const i = names.indexOf(name);
+    expect(i, name).toBeGreaterThan(-1);
+    expect(names.indexOf(before), before).toBeGreaterThan(-1);
+    expect(names.indexOf(before)).toBeLessThan(i);
+    expect(names.indexOf(after), after).toBeGreaterThan(i);
   });
 });
