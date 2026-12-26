@@ -1,5 +1,6 @@
 ---
 name: アラブ首長国連邦
+kana: アラブシュチョウコクレンポウ
 code: AE
 continent: asia
 adopted: 1971年12月2日

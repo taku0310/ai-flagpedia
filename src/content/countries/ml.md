@@ -1,5 +1,6 @@
 ---
 name: マリ共和国
+kana: マリキョウワコク
 code: ML
 continent: africa
 adopted: 1961年3月1日

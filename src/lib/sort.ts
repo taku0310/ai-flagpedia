@@ -1,4 +1,4 @@
-/** 国を五十音順に並べるための道具。漢字で始まる国名は frontmatter の kana（カタカナの読み）で並べる。 */
+/** 国を五十音順に並べるための道具。漢字を含む国名は frontmatter の kana（カタカナの読み）で並べる。 */
 const collator = new Intl.Collator('ja');
 
 export interface Sortable {

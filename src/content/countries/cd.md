@@ -1,5 +1,6 @@
 ---
 name: コンゴ民主共和国
+kana: コンゴミンシュキョウワコク
 code: CD
 continent: africa
 adopted: 2006年2月20日（日本語版）／2006年2月18日（英語版）

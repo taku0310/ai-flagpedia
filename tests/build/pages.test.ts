@@ -124,15 +124,16 @@ describe.skipIf(countryCodes.length === 0)('国のページ', () => {
 
   test.each([
     ['asia', 'トルコ', '日本', 'ネパール'],
-    ['asia', 'タイ', '大韓民国', 'タジキスタン'],
+    ['asia', 'タイ王国', '大韓民国', 'タジキスタン'],
     ['africa', 'マリ共和国', '南アフリカ共和国', 'モーリシャス'],
     ['africa', 'セーシェル', '赤道ギニア', 'セネガル'],
-    ['europe', 'オランダ', '北マケドニア', 'キプロス'],
+    ['europe', 'オランダ', '北マケドニア', 'ギリシャ'],
   ])('%s: 漢字の国名も読みで並ぶ（%s < %s < %s）', (id, before, name, after) => {
     const names = [...html(`${id}/index.html`).matchAll(/data-country-name="([^"]+)"/g)].map((m) => m[1]);
     const i = names.indexOf(name);
     expect(i, name).toBeGreaterThan(-1);
-    if (names.includes(before)) expect(names.indexOf(before)).toBeLessThan(i);
-    if (names.includes(after)) expect(names.indexOf(after)).toBeGreaterThan(i);
+    expect(names.indexOf(before), before).toBeGreaterThan(-1);
+    expect(names.indexOf(before)).toBeLessThan(i);
+    expect(names.indexOf(after), after).toBeGreaterThan(i);
   });
 });

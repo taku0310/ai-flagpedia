@@ -1,5 +1,6 @@
 ---
 name: コンゴ共和国
+kana: コンゴキョウワコク
 code: CG
 continent: africa
 adopted: 1959年9月15日（英語版。日本語版は1958年8月18日。1991年6月10日に再制定）

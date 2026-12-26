@@ -26,6 +26,10 @@ describe('countrySchema の kana', () => {
   test('カタカナで始まる国名は kana がなくてよい', () => {
     expect(countrySchema.safeParse({ ...base, name: 'トルコ' }).success).toBe(true);
   });
+  test('途中に漢字がある国名も kana が要る（タイ王国 は 大韓民国 より前に並ぶべきなので）', () => {
+    expect(countrySchema.safeParse({ ...base, name: 'タイ王国' }).success).toBe(false);
+    expect(countrySchema.safeParse({ ...base, name: 'タイ王国', kana: 'タイオウコク' }).success).toBe(true);
+  });
   test('漢字で始まる国名は kana が要る', () => {
     expect(countrySchema.safeParse({ ...base, name: '日本' }).success).toBe(false);
     expect(countrySchema.safeParse({ ...base, name: '日本', kana: 'ニホン' }).success).toBe(true);

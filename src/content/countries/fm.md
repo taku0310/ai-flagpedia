@@ -1,5 +1,6 @@
 ---
 name: ミクロネシア連邦
+kana: ミクロネシアレンポウ
 code: FM
 continent: oceania
 adopted: 1979年11月10日
