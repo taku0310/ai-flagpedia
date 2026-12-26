@@ -9,6 +9,8 @@ sources:
     url: https://ja.wikipedia.org/wiki/シエラレオネの国旗
   - title: Wikipedia（英語版）「Flag of Sierra Leone」
     url: https://en.wikipedia.org/wiki/Flag_of_Sierra_Leone
+  - title: Encyclopedia.com「Sierra Leone」
+    url: https://www.encyclopedia.com/places/africa/sierra-leone-political-geography/sierra-leone
 ---
 
 ## 経緯
@@ -25,7 +27,7 @@ sources:
 - 白: 団結と正義。
 - 青: 天然の良港であるフリータウン。英語版は、世界平和に貢献したいという希望も挙げる。
 
-日本語版は、国名がスペイン語で「ライオンの山脈」を意味することも書く。
+日本語版は、国名がスペイン語で「ライオンの山脈」を意味することも書く。百科事典サイトの Encyclopedia.com によれば、この名は、1462年にポルトガルの探検家ペドロ・ダ・シントラが半島の山々につけたもので、「ライオンの山々」を意味する。
 
 英語版によると、エクアドルのガラパゴス県の旗とよく似ており、シエラレオネの旗のほうが緑と青が明るい。アイルランドのシャノン・アーン水路の船が使う旗とも似ている。
 
