@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { CONTINENTS } from '../../src/lib/continents';
+import { UN_MEMBERS } from '../../src/lib/un-members';
 
 const dist = (p = '') => fileURLToPath(new URL(`../../dist/${p}`, import.meta.url));
 const html = (p: string) => readFileSync(dist(p), 'utf-8');
@@ -50,6 +51,12 @@ test.each(CONTINENTS.map((c) => [c.id]))('%s: 国のページへのリンクが�
 
 test.each(CONTINENTS.map((c) => [c.id, c.name]))('%s の大陸ページに拡大地図がある', (id, name) => {
   expect(html(`${id}/index.html`)).toMatch(new RegExp(`<svg[^>]*role="group"[^>]*aria-label="${name}の地図"`));
+});
+
+test('国連加盟国193か国すべてに国のページがある', () => {
+  expect(UN_MEMBERS).toHaveLength(193);
+  const missing = UN_MEMBERS.filter((code) => !existsSync(dist(`countries/${code.toLowerCase()}/index.html`)));
+  expect(missing).toEqual([]);
 });
 
 test('すべての href と src が /ai-flagpedia/ で始まる（外部リンクとページ内リンクを除く）', () => {
